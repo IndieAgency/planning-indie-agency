@@ -49,7 +49,7 @@
           var url = "https://api.callmebot.com/whatsapp.php" +
             "?phone=" + encodeURIComponent(d.phone) +
             "&apikey=" + encodeURIComponent(d.apikey) +
-            "&text=" + encodeURIComponent(texto);
+            "&text=" + encodeURIComponent(texto.replace(/\s*\n\s*/g, " — "));
           console.log("[Bot WhatsApp] enviando a " + d.nombre);
           // Pedido tipo "imagen": igual que abrir la URL en el navegador, sin CORS ni referer.
           // CallMeBot responde HTML, así que siempre dispara onerror: eso es normal.

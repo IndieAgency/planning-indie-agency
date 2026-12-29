@@ -102,6 +102,7 @@
     .us-top{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #eee}
     .us h2{font-size:21px}.us-top p{font-size:14px;color:#666;margin-top:2px}
     .us-lista{overflow:auto;flex:1;padding:14px 22px}
+    .us-aviso{display:flex;align-items:center;gap:12px;background:#fff4d6;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px;line-height:1.35}.us-aviso p{flex:1}
     .us-item{border:1px solid #e6e6e6;border-radius:14px;padding:12px 14px;margin-bottom:8px}
     .us-fila{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .us-fila i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-style:normal;flex:none}
@@ -692,10 +693,10 @@ async function buscarCuentas(usuario) {
   if (error) { console.error("buscarCuentas:", error); throw error; }
   return data.map(filaACliente).filter(c => igualUsuario(c.username, usuario));
 }
-// Claves que sirven para una cuenta. Los clientes entran con cualquiera de las dos que ya tenían;
-// cuando Ana les pone una nueva desde "Usuarios", queda solo esa.
-const claves = c => (c.id === ADMIN_ID ? [c.password] : [c.guestPassword, c.password]).map(limpio).filter(Boolean);
-const claveVisible = c => c.id === ADMIN_ID ? c.password : (limpio(c.guestPassword) || c.password);
+// Una sola clave por cuenta. Los clientes entran solo con la de invitado (ven y comentan, no editan);
+// la vieja contraseña de editor de cada cliente ya no abre nada.
+const claveVisible = c => limpio(c.id === ADMIN_ID ? c.password : c.guestPassword);
+const claves = c => [claveVisible(c)].filter(Boolean);
 
 async function huella(c, clave) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(c.id + "\n" + limpio(clave)));
@@ -865,13 +866,28 @@ function AdminPanel({ clients, onChange, onClose }) {
     if (clients.some(x => x.id !== (c && c.id) && igualUsuario(x.username, username))) return setErr("Ese usuario ya lo tiene otra cuenta. Elegí otro.");
     const base = c || { id: Date.now().toString(), password: "", guestPassword: "", accounts: { instagram: "", linkedin: "" } };
     const n = { ...base, name, username, color: f.color };
-    if (!c || clave !== limpio(claveVisible(c))) { n.password = clave; if (n.id !== ADMIN_ID) n.guestPassword = clave; }
+    if (n.id === ADMIN_ID) n.password = clave;
+    else { n.guestPassword = clave; n.password = ""; }
     setSaving(true);
     const ok = await upsertClient(n);
     setSaving(false);
     if (!ok) return setErr("No se pudo guardar. Probá de nuevo.");
     onChange(c ? clients.map(x => x.id === n.id ? n : x) : [...clients, n]);
     setAbierto(null); setErr("");
+  }
+  // Contraseñas de editor que quedaron de la versión anterior
+  const viejas = clients.filter(c => c.id !== ADMIN_ID && limpio(c.password));
+  async function borrarViejas() {
+    if (!window.confirm(`¿Borrar la contraseña de editor de ${viejas.length} ${viejas.length === 1 ? "cliente" : "clientes"}? Queda solo la de invitado. No se puede deshacer.`)) return;
+    setSaving(true);
+    let lista = clients, fallas = 0;
+    for (const c of viejas) {
+      const n = { ...c, password: "" };
+      if (await upsertClient(n)) lista = lista.map(x => x.id === n.id ? n : x); else fallas++;
+    }
+    setSaving(false);
+    onChange(lista);
+    if (fallas) window.alert(`No se pudieron borrar ${fallas}. Probá de nuevo.`);
   }
   async function borrar(c) {
     if (!window.confirm(`¿Eliminar a ${c.name} y todos sus datos? No se puede deshacer.`)) return;
@@ -904,7 +920,7 @@ Si marcás "Guardar usuario y contraseña", la próxima vez entrás directo. Cua
     catch (e) { console.error(e); window.alert("No se pudo armar la imagen. Probá de nuevo."); }
   }
   const formulario = c => h("form", { className: "us-form", onSubmit: e => { e.preventDefault(); guardarCuenta(c); } },
-    [["name", "Nombre"], ["username", "Usuario"], ["clave", "Contraseña"]].map(([k, l]) =>
+    [["name", "Nombre"], ["username", "Usuario"], ["clave", c && c.id === ADMIN_ID ? "Contraseña" : "Contraseña de invitado"]].map(([k, l]) =>
       h("label", { key: k }, l, h("input", { value: f[k], onChange: e => set(k, e.target.value), autoComplete: "off", autoCapitalize: "none" }))),
     h("div", null, h("span", null, "Color"), h("div", { className: "us-col" }, COLORS.map(x =>
       h("button", { type: "button", key: x, "aria-label": "Color " + x, "aria-pressed": f.color === x, style: { background: x }, onClick: () => set("color", x) })))),
@@ -916,16 +932,19 @@ Si marcás "Guardar usuario y contraseña", la próxima vez entrás directo. Cua
   return h("div", { className: "modal-overlay", onClick: onClose },
     h("div", { className: "modal-box us", role: "dialog", "aria-label": "Usuarios", onClick: e => e.stopPropagation() },
       h("div", { className: "us-top" },
-        h("div", null, h("h2", null, "Usuarios"), h("p", null, "Cada cliente entra con su usuario y ve solo su planning.")),
+        h("div", null, h("h2", null, "Usuarios"), h("p", null, "Cada cliente ve solo su planning y puede comentar, no editar.")),
         h("button", { className: "us-ok", onClick: () => abrir(null) }, "+ Cliente")),
       h("div", { className: "us-lista" },
+        viejas.length > 0 && h("div", { className: "us-aviso" },
+          h("p", null, viejas.length === 1 ? "Queda 1 contraseña de editor guardada. Ya no sirve para entrar." : `Quedan ${viejas.length} contraseñas de editor guardadas. Ya no sirven para entrar.`),
+          h("button", { className: "us-del", disabled: saving, onClick: borrarViejas }, saving ? "Borrando…" : "Borrarlas")),
         abierto === "nuevo" && h("div", { className: "us-item" }, h("b", null, "Nuevo cliente"), formulario(null)),
         orden.map(c => h("div", { className: "us-item", key: c.id },
           h("div", { className: "us-fila" },
             h("i", { style: { background: c.color } }, (c.name || "?").charAt(0).toUpperCase()),
-            h("div", null, h("b", null, c.name), h("small", null, limpio(c.username) || "sin usuario", c.id === ADMIN_ID ? " · administradora" : "")),
-            c.id !== ADMIN_ID && h("button", { onClick: () => copiar(c) }, copiado === c.id ? "✓ Copiado" : "Copiar texto"),
-            c.id !== ADMIN_ID && h("button", { onClick: () => bajar(c), "aria-label": "Imagen con el acceso de " + c.name }, "Imagen"),
+            h("div", null, h("b", null, c.name), h("small", null, limpio(c.username) || "sin usuario", c.id === ADMIN_ID ? " · administradora" : claveVisible(c) ? " · invitado" : " · falta contraseña")),
+            c.id !== ADMIN_ID && claveVisible(c) && h("button", { onClick: () => copiar(c) }, copiado === c.id ? "✓ Copiado" : "Copiar texto"),
+            c.id !== ADMIN_ID && claveVisible(c) && h("button", { onClick: () => bajar(c), "aria-label": "Imagen con el acceso de " + c.name }, "Imagen"),
             h("button", { onClick: () => abrir(c), "aria-expanded": abierto === c.id }, abierto === c.id ? "Cerrar" : "Editar")),
           abierto === c.id && formulario(c)))),
       h("div", { className: "us-pie" }, h("button", { onClick: () => bajar(null) }, "Imagen con todos los accesos"), h("button", { onClick: onClose }, "Listo"))));

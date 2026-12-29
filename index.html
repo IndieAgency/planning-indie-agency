@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION CORRECTA - unpkg 2.39.7 - subir ESTE archivo -->
+<!-- Gestión Indie Agency · versión con solapas por cliente y usuarios (29/12/2026) -->
 
 <html lang="es">
 <head>
@@ -70,6 +70,52 @@
     button:hover .guest-bg{background:#e4e4e4 !important}
     .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
     .modal-box{background:#fff;border-radius:18px;box-shadow:0 32px 80px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column}
+    /* Ingreso */
+    .ing{min-height:100vh;background:#303435;display:grid;place-items:center;padding:20px;position:relative;overflow:hidden}
+    .ing-fondo{position:absolute;font-size:38vw;font-weight:700;letter-spacing:-.05em;line-height:1;color:rgba(255,255,255,.035);user-select:none;pointer-events:none}
+    .ing-caja{position:relative;background:#fff;border-radius:24px;padding:26px 36px 28px;width:min(400px,100%);box-shadow:0 24px 80px rgba(0,0,0,.4)}
+    .ing-logo{display:block;width:190px;height:96px;object-fit:cover;margin:0 auto}
+    .ing-sub{text-align:center;font-size:13px;color:#666;margin-bottom:22px}
+    .ing-caja>label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+    .ing-caja input:not([type=checkbox]){width:100%;height:48px;padding:0 14px;border-radius:12px;border:1.5px solid #ddd;font-size:16px;background:#fafafa;margin-bottom:16px}
+    .ing-caja input:not([type=checkbox]):focus{outline:0;border-color:#ed168c;background:#fff}
+    .ing-clave{position:relative}.ing-clave input{padding-right:78px!important}
+    .ing-clave button{position:absolute;right:4px;top:2px;height:44px;padding:0 12px;border:0;background:none;color:#666;font-size:14px;font-weight:600;cursor:pointer}
+    .ing-caja .ing-rec{display:flex;align-items:center;gap:10px;font-weight:500;min-height:44px;cursor:pointer;margin-bottom:10px;line-height:1.3}
+    .ing-rec input{width:22px;height:22px;accent-color:#ed168c;flex:none;cursor:pointer}
+    .ing-err{background:#fff0f0;color:#b3261e;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+    .ing-btn{width:100%;height:50px;border:0;border-radius:12px;background:#1a1a1a;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+    .ing-btn:disabled{opacity:.6}.ing-pie{font-size:13px;color:#666;text-align:center;margin-top:16px;line-height:1.4}
+    /* Solapas */
+    .sol{display:flex;background:#303435;padding:8px 12px 0;gap:8px;align-items:flex-end}
+    .sol-lista{display:flex;gap:3px;overflow-x:auto;flex:1;position:relative;scrollbar-width:none}.sol-lista::-webkit-scrollbar{display:none}
+    .sol button{border:0;cursor:pointer;white-space:nowrap;font-size:14px;font-weight:600;min-height:42px;padding:0 15px}
+    .sol-lista button{display:flex;align-items:center;gap:8px;flex:none;background:transparent;color:#c9cccd;border-radius:12px 12px 0 0}
+    .sol-lista button:not([aria-selected=true]):hover{background:rgba(255,255,255,.09)}
+    .sol-lista i{width:10px;height:10px;border-radius:50%;flex:none}
+    .sol-lista [aria-selected=true]{background:#f4f2ef;color:#1a1a1a}
+    .sol .sol-us{background:#ed168c;color:#fff;border-radius:12px;min-height:36px;margin-bottom:6px;font-weight:700}
+    @media(min-width:900px){.sol-lista{flex-wrap:wrap}}
+    .cab{position:sticky;top:0;z-index:50}
+    /* Usuarios */
+    .us{width:min(660px,100%);max-height:90vh}
+    .us-top{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #eee}
+    .us h2{font-size:21px}.us-top p{font-size:14px;color:#666;margin-top:2px}
+    .us-lista{overflow:auto;flex:1;padding:14px 22px}
+    .us-item{border:1px solid #e6e6e6;border-radius:14px;padding:12px 14px;margin-bottom:8px}
+    .us-fila{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .us-fila i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-style:normal;flex:none}
+    .us-fila div{flex:1;min-width:130px}.us-fila b{display:block;font-size:15px}.us-fila small{font-size:13px;color:#666}
+    .us button{min-height:40px;border-radius:10px;border:1px solid #ddd;background:#fff;font-size:14px;font-weight:600;padding:0 13px;cursor:pointer;white-space:nowrap}
+    .us button.us-ok{background:#1a1a1a;color:#fff;border-color:#1a1a1a}.us button.us-del{color:#b3261e;border-color:#f3c2bf}
+    .us-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid #eee;font-size:13px;font-weight:600}
+    .us-form input{display:block;width:100%;height:44px;margin-top:4px;border:1.5px solid #ddd;border-radius:10px;padding:0 12px;font-size:16px;font-weight:400}
+    .us-form .ing-err,.us-acc{grid-column:1/-1;margin:0}
+    .us-col{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.us .us-col button{width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border:2px solid #fff}
+    .us .us-col [aria-pressed=true]{box-shadow:0 0 0 2px #1a1a1a}
+    .us-acc{display:flex;justify-content:flex-end;gap:8px}.us-pie{padding:12px 22px;border-top:1px solid #eee;display:flex;justify-content:space-between;gap:8px}
+    @media(max-width:600px){.ing-caja{padding:20px 22px 24px}.us-top,.us-lista,.us-pie{padding-inline:14px}.sol{padding-inline:8px}.sol button{padding-inline:12px}}
+    :focus-visible{outline:2px solid #ed168c;outline-offset:2px}
   </style>
 </head>
 <body>
@@ -155,28 +201,6 @@ const COLORS = ["#6c5ce7", "#e17055", "#00b894", "#0984e3", "#fd79a8", "#fdcb6e"
 
 // ── SUPABASE DB FUNCTIONS ─────────────────────────────────────────────────────
 
-async function loadClients() {
-  const {
-    data,
-    error
-  } = await window.sbClient.from('clients').select('*').order('created_at');
-  if (error) {
-    console.error('loadClients:', error);
-    return [];
-  }
-  return data.map(c => ({
-    id: c.id,
-    name: c.name,
-    username: c.username,
-    password: c.password,
-    guestPassword: c.guest_password,
-    color: c.color || '#6c5ce7',
-    accounts: {
-      instagram: c.instagram || '',
-      linkedin: c.linkedin || ''
-    }
-  }));
-}
 async function loadPosts(clientId) {
   const {
     data,
@@ -301,12 +325,14 @@ async function upsertClient(client) {
     error
   } = await window.sbClient.from('clients').upsert(row);
   if (error) console.error('upsertClient:', error);
+  return !error;
 }
 async function deleteClient(clientId) {
   const {
     error
   } = await window.sbClient.from('clients').delete().eq('id', clientId);
   if (error) console.error('deleteClient:', error);
+  return !error;
 }
 
 // ── URL HELPERS ───────────────────────────────────────────────────────────────
@@ -639,790 +665,270 @@ function DrvField({
   }, hint));
 }
 
-// ── LOGIN SCREEN ──────────────────────────────────────────────────────────────
-function LoginScreen({
-  clients,
-  onLogin
-}) {
-  const [user, setUser] = useState(""),
-    [pass, setPass] = useState(""),
-    [err, setErr] = useState(""),
-    [show, setShow] = useState(false);
-  const [guestClient, setGuestClient] = useState(null),
-    [guestPass, setGuestPass] = useState(""),
-    [guestErr, setGuestErr] = useState(""),
-    [showGP, setShowGP] = useState(false);
-  function doLogin() {
-    const u = user.trim();
-    const p = pass.trim();
-    const c = clients.find(c => c.username.trim().toLowerCase() === u.toLowerCase() && c.password.trim() === p);
-    if (c) {
-      setErr("");
-      onLogin(c.id, "editor");
-    } else {
-      setErr("Usuario o contraseña incorrectos. Usuario: '" + u + "' (" + clients.length + " clientes cargados)");
-    }
+// ── ACCESO: un usuario administrador (Ana) y un usuario por cliente ───────────
+const h = React.createElement;
+const ADMIN_ID = "admin";
+const APP_URL = location.origin + location.pathname;
+const RECORDAR = "indie_recordar", ULT_USUARIO = "indie_usuario", ULT_SOLAPA = "indie_solapa";
+const guardar = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const limpio = s => (s || "").trim();
+const igualUsuario = (a, b) => limpio(a).toLowerCase() === limpio(b).toLowerCase();
+
+const filaACliente = c => ({
+  id: c.id, name: c.name || "", username: c.username || "", password: c.password || "",
+  guestPassword: c.guest_password || "", color: c.color || "#6c5ce7",
+  accounts: { instagram: c.instagram || "", linkedin: c.linkedin || "" }
+});
+async function loadClients() {
+  const { data, error } = await window.sbClient.from("clients").select("*").order("created_at");
+  if (error) { console.error("loadClients:", error); throw error; }
+  return data.map(filaACliente);
+}
+// Trae solo la cuenta que intenta entrar, no la lista completa de clientes
+async function buscarCuentas(usuario) {
+  const patron = limpio(usuario).replace(/[\\%_]/g, "\\$&");
+  const { data, error } = await window.sbClient.from("clients").select("*").ilike("username", "%" + patron + "%");
+  if (error) { console.error("buscarCuentas:", error); throw error; }
+  return data.map(filaACliente).filter(c => igualUsuario(c.username, usuario));
+}
+// Claves que sirven para una cuenta. Los clientes entran con cualquiera de las dos que ya tenían;
+// cuando Ana les pone una nueva desde "Usuarios", queda solo esa.
+const claves = c => (c.id === ADMIN_ID ? [c.password] : [c.guestPassword, c.password]).map(limpio).filter(Boolean);
+const claveVisible = c => c.id === ADMIN_ID ? c.password : (limpio(c.guestPassword) || c.password);
+
+async function huella(c, clave) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(c.id + "\n" + limpio(clave)));
+  return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+// Al recordar se guarda una huella, no la contraseña. Si Ana cambia la clave, deja de servir.
+async function entrarRecordado() {
+  let r = null;
+  try { r = JSON.parse(leer(RECORDAR)); } catch (e) {}
+  if (!r || !r.u || !r.k) return null;
+  for (const c of await buscarCuentas(r.u)) {
+    for (const p of claves(c)) if (await huella(c, p) === r.k) return c;
   }
-  function doGuestLogin(c) {
-    if (!c.guestPassword) {
-      onLogin(c.id, "guest");
-      return;
-    }
-    setGuestClient(c);
-    setGuestPass("");
-    setGuestErr("");
-  }
-  function confirmGuest() {
-    if (guestPass === guestClient.guestPassword) {
-      onLogin(guestClient.id, "guest");
-    } else setGuestErr("Contraseña incorrecta");
-  }
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      minHeight: "100vh",
-      background: "#1e1e1e",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      padding: 20,
-      position: "relative",
-      overflow: "hidden"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "fixed",
-      inset: 0,
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      pointerEvents: "none",
-      zIndex: 0,
-      overflow: "hidden"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: "'DM Sans',sans-serif",
-      fontSize: "38vw",
-      fontWeight: 700,
-      color: "rgba(255,255,255,.03)",
-      lineHeight: 1,
-      letterSpacing: "-0.05em",
-      userSelect: "none",
-      whiteSpace: "nowrap",
-      marginTop: "4vw"
-    }
-  }, "indie.")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "fixed",
-      top: -120,
-      left: "50%",
-      transform: "translateX(-50%)",
-      width: 500,
-      height: 280,
-      background: "radial-gradient(ellipse,rgba(249,168,212,.18) 0%,transparent 70%)",
-      pointerEvents: "none",
-      zIndex: 0
-    }
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "relative",
-      zIndex: 2,
-      background: "#ffffff",
-      borderRadius: 24,
-      padding: "44px 40px 36px",
-      width: "min(420px,94vw)",
-      boxShadow: "0 24px 80px rgba(0,0,0,.5)"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      textAlign: "center",
-      marginBottom: 36
-    }
-  }, /*#__PURE__*/React.createElement("img", {
-    src: "https://raw.githubusercontent.com/IndieAgency/planning-indie-agency/main/IMAGOTIPO_NEGRO.png",
-    style: {
-      height: 40,
-      display: "block",
-      margin: "0 auto 12px",
-      opacity: .92
-    },
-    onError: e => {
-      e.target.style.display = "none";
-    }
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: 32,
-      height: 2,
-      background: "#1a1a1a",
-      borderRadius: 2,
-      margin: "0 auto 12px"
-    }
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 9,
-      color: "#aaa",
-      letterSpacing: 3,
-      textTransform: "uppercase",
-      fontWeight: 500
-    }
-  }, "Administración y Gestión de Contenidos")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginBottom: 14
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 11,
-      fontWeight: 600,
-      color: "#444",
-      marginBottom: 5
-    }
-  }, "Usuario"), /*#__PURE__*/React.createElement("input", {
-    value: user,
-    onChange: e => setUser(e.target.value),
-    onKeyDown: e => e.key === "Enter" && doLogin(),
-    placeholder: "tu_usuario",
-    style: {
-      width: "100%",
-      padding: "11px 14px",
-      borderRadius: 10,
-      border: "1.5px solid #e8e8e8",
-      fontSize: 13,
-      outline: "none",
-      background: "#fafafa",
-      transition: "border-color .2s"
-    },
-    onFocus: e => e.target.style.borderColor = "#1a1a1a",
-    onBlur: e => e.target.style.borderColor = "#e8e8e8"
-  })), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginBottom: 18
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 11,
-      fontWeight: 600,
-      color: "#444",
-      marginBottom: 5
-    }
-  }, "Contraseña"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "relative"
-    }
-  }, /*#__PURE__*/React.createElement("input", {
-    value: pass,
-    onChange: e => setPass(e.target.value),
-    onKeyDown: e => e.key === "Enter" && doLogin(),
-    type: show ? "text" : "password",
-    placeholder: "••••••••",
-    style: {
-      width: "100%",
-      padding: "11px 40px 11px 14px",
-      borderRadius: 10,
-      border: "1.5px solid " + (err ? "#e53935" : "#e8e8e8"),
-      fontSize: 13,
-      outline: "none",
-      background: "#fafafa",
-      transition: "border-color .2s"
-    },
-    onFocus: e => e.target.style.borderColor = err ? "#e53935" : "#1a1a1a",
-    onBlur: e => e.target.style.borderColor = err ? "#e53935" : "#e8e8e8"
-  }), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setShow(s => !s),
-    style: {
-      position: "absolute",
-      right: 12,
-      top: "50%",
-      transform: "translateY(-50%)",
-      background: "none",
-      border: "none",
-      cursor: "pointer",
-      fontSize: 14,
-      color: "#aaa",
-      padding: 0
-    }
-  }, show ? "🙈" : "👁️"))), err && /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: "#fff3f3",
-      border: "1px solid #ffcdd2",
-      borderRadius: 8,
-      padding: "8px 12px",
-      fontSize: 11,
-      color: "#e53935",
-      marginBottom: 14
-    }
-  }, err), /*#__PURE__*/React.createElement("button", {
-    onClick: doLogin,
-    style: {
-      width: "100%",
-      padding: "13px",
-      borderRadius: 11,
-      border: "none",
-      background: "#1a1a1a",
-      color: "#fff",
-      fontWeight: 700,
-      fontSize: 14,
-      cursor: "pointer",
-      marginBottom: 22,
-      letterSpacing: .3,
-      transition: "background .2s"
-    },
-    onMouseEnter: e => e.currentTarget.style.background = "#333",
-    onMouseLeave: e => e.currentTarget.style.background = "#1a1a1a"
-  }, "Ingresar →"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      borderTop: "1px solid #f0f0f0",
-      paddingTop: 16,
-      marginLeft: -40,
-      marginRight: -40,
-      paddingLeft: 40,
-      paddingRight: 0
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 10,
-      color: "#bbb",
-      textAlign: "center",
-      marginBottom: 10,
-      letterSpacing: .5,
-      paddingRight: 40
-    }
-  }, "👤 Acceso como invitado (solo lectura)"), guestClient ? /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: "#f8f8f8",
-      borderRadius: 12,
-      padding: 14,
-      border: "1.5px solid #ececec"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 8,
-      marginBottom: 11
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: 28,
-      height: 28,
-      borderRadius: "50%",
-      background: guestClient.color,
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      color: "#fff",
-      fontWeight: 700,
-      fontSize: 12
-    }
-  }, guestClient.name.charAt(0).toUpperCase()), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 12,
-      fontWeight: 600
-    }
-  }, guestClient.name), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setGuestClient(null),
-    style: {
-      marginLeft: "auto",
-      background: "none",
-      border: "none",
-      cursor: "pointer",
-      color: "#ccc",
-      fontSize: 18,
-      lineHeight: 1
-    }
-  }, "×")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 11,
-      fontWeight: 600,
-      color: "#555",
-      marginBottom: 5
-    }
-  }, "Contraseña de invitado"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 7
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "relative",
-      flex: 1
-    }
-  }, /*#__PURE__*/React.createElement("input", {
-    value: guestPass,
-    onChange: e => setGuestPass(e.target.value),
-    onKeyDown: e => e.key === "Enter" && confirmGuest(),
-    type: showGP ? "text" : "password",
-    placeholder: "••••••",
-    style: {
-      width: "100%",
-      padding: "9px 34px 9px 11px",
-      borderRadius: 8,
-      border: "1.5px solid " + (guestErr ? "#e53935" : "#e0e0e0"),
-      fontSize: 12,
-      outline: "none"
-    }
-  }), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setShowGP(s => !s),
-    style: {
-      position: "absolute",
-      right: 8,
-      top: "50%",
-      transform: "translateY(-50%)",
-      background: "none",
-      border: "none",
-      cursor: "pointer",
-      fontSize: 12,
-      color: "#aaa"
-    }
-  }, showGP ? "🙈" : "👁️")), /*#__PURE__*/React.createElement("button", {
-    onClick: confirmGuest,
-    style: {
-      padding: "9px 14px",
-      borderRadius: 8,
-      border: "none",
-      background: "#1a1a1a",
-      color: "#fff",
-      fontWeight: 700,
-      fontSize: 12,
-      cursor: "pointer"
-    }
-  }, "Entrar")), guestErr && /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 10,
-      color: "#e53935",
-      marginTop: 5
-    }
-  }, guestErr)) : /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      flexDirection: "column",
-      gap: 6
-    }
-  }, clients.map(c => /*#__PURE__*/React.createElement("div", {
-    key: c.id,
-    onClick: () => doGuestLogin(c),
-    style: {
-      padding: "11px 14px",
-      border: "none",
-      background: "#efefef",
-      cursor: "pointer",
-      fontSize: 12,
-      fontWeight: 600,
-      color: "#333",
-      display: "flex",
-      alignItems: "center",
-      gap: 9,
-      transition: "background .15s",
-      clipPath: "polygon(0 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%)",
-      borderRadius: 2,
-      userSelect: "none"
-    },
-    onMouseEnter: e => e.currentTarget.style.background = "#e3e3e3",
-    onMouseLeave: e => e.currentTarget.style.background = "#efefef"
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: 22,
-      height: 22,
-      borderRadius: "50%",
-      background: c.color || "#1a1a1a",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      color: "#fff",
-      fontWeight: 700,
-      fontSize: 10,
-      flexShrink: 0
-    }
-  }, c.name.charAt(0).toUpperCase()), c.name, /*#__PURE__*/React.createElement("span", {
-    style: {
-      marginLeft: "auto",
-      fontSize: 9,
-      color: "#999",
-      background: "#e0e0e0",
-      borderRadius: 4,
-      padding: "2px 7px"
-    }
-  }, c.guestPassword ? "🔒 con clave" : "invitado")))))));
+  guardar(RECORDAR, null);
+  return null;
 }
 
-// ── ADMIN PANEL// ── ADMIN PANEL ───────────────────────────────────────────────────────────────
-function AdminPanel({
-  clients,
-  onSave,
-  onClose
-}) {
-  const [localClients, setLocalClients] = useState(JSON.parse(JSON.stringify(clients)));
-  const [editing, setEditing] = useState(null);
-  const [newC, setNewC] = useState({
-    name: "",
-    username: "",
-    password: "",
-    guestPassword: "",
-    color: COLORS[0]
+// ── PANTALLA DE INGRESO ───────────────────────────────────────────────────────
+function LoginScreen({ onLogin }) {
+  const [user, setUser] = useState(leer(ULT_USUARIO) || "");
+  const [pass, setPass] = useState("");
+  const [rec, setRec] = useState(false);
+  const [show, setShow] = useState(false);
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function entrar(e) {
+    e.preventDefault();
+    if (busy) return;
+    if (!limpio(user) || !limpio(pass)) return setErr("Completá usuario y contraseña.");
+    setBusy(true); setErr("");
+    try {
+      const c = (await buscarCuentas(user)).find(c => claves(c).includes(limpio(pass)));
+      if (!c) { setErr("Usuario o contraseña incorrectos."); setBusy(false); return; }
+      guardar(RECORDAR, rec ? JSON.stringify({ u: limpio(user), k: await huella(c, pass) }) : null);
+      guardar(ULT_USUARIO, rec ? limpio(user) : null);
+      await onLogin(c);
+    } catch (x) {
+      console.error(x);
+      setErr("No se pudo conectar. Revisá internet y probá de nuevo.");
+      setBusy(false);
+    }
+  }
+  return h("div", { className: "ing" },
+    h("div", { className: "ing-fondo", "aria-hidden": true }, "indie."),
+    h("form", { className: "ing-caja", onSubmit: entrar },
+      h("img", { className: "ing-logo", src: "LOGOTIPO%20NEGRO.png", alt: "Indie" }),
+      h("p", { className: "ing-sub" }, "Administración y Gestión de Contenidos"),
+      h("label", { htmlFor: "usuario" }, "Usuario"),
+      h("input", { id: "usuario", name: "username", autoComplete: "username", autoCapitalize: "none", spellCheck: false, value: user, onChange: e => setUser(e.target.value) }),
+      h("label", { htmlFor: "clave" }, "Contraseña"),
+      h("div", { className: "ing-clave" },
+        h("input", { id: "clave", name: "password", autoComplete: "current-password", type: show ? "text" : "password", value: pass, onChange: e => setPass(e.target.value) }),
+        h("button", { type: "button", onClick: () => setShow(s => !s) }, show ? "Ocultar" : "Ver")),
+      h("label", { className: "ing-rec" },
+        h("input", { type: "checkbox", id: "recordar", checked: rec, onChange: e => setRec(e.target.checked) }),
+        h("span", null, "Guardar usuario y contraseña en este dispositivo")),
+      err && h("p", { className: "ing-err", role: "alert" }, err),
+      h("button", { className: "ing-btn", disabled: busy }, busy ? "Ingresando…" : "Ingresar"),
+      h("p", { className: "ing-pie" }, "¿No tenés usuario o te olvidaste la clave? Pedísela a Indie.")));
+}
+
+// ── SOLAPAS DE CLIENTES (solo administradora) ─────────────────────────────────
+function Solapas({ clients, activo, onElegir, onUsuarios }) {
+  const barra = useRef(null);
+  useEffect(() => {
+    const b = barra.current, t = b && b.querySelector("[aria-selected=true]");
+    if (t) b.scrollTo({ left: t.offsetLeft - b.clientWidth / 2 + t.clientWidth / 2, behavior: "smooth" });
+  }, [activo, clients.length]);
+  const orden = [...clients.filter(c => c.id === ADMIN_ID), ...clients.filter(c => c.id !== ADMIN_ID)];
+  return h("div", { className: "sol" },
+    h("div", { className: "sol-lista", role: "tablist", "aria-label": "Clientes", ref: barra },
+      orden.map(c => h("button", { key: c.id, role: "tab", "aria-selected": c.id === activo, onClick: () => onElegir(c.id) },
+        h("i", { style: { background: c.color } }), c.id === ADMIN_ID ? "Indie" : c.name))),
+    h("button", { className: "sol-us", onClick: onUsuarios }, "👥 Usuarios"));
+}
+
+// Trazos de marca de Indie (logo, pincelada, ola y títulos ya dibujados)
+const TRAZOS = {"i":{"w":243,"h":892,"d":"M99 888 c-59 -9 -99 -59 -97 -118 3 -65 52 -110 120 -110 75 0 129 60 118 132 -10 66 -71 107 -141 96z M108 607 c-51 -7 -90 -45 -98 -95 -2 -14 -2 -441 0 -455 3 -17 9 -31 19 -47 6 -9 6 -9 8 -4 13 27 46 38 77 24 l4 -2 0 7 c0 28 22 53 51 59 l8 1 -2 4 c-16 37 11 79 51 79 l8 0 0 167 -1 168 -2 9 c-16 56 -68 93 -123 85z"},"pincel":{"w":686,"h":126,"d":"M658 123 c-3 -1 -7 -2 -19 -1 -9 1 -17 1 -18 0 -2 0 -114 -1 -212 -1 -71 -1 -81 -1 -82 -4 0 -1 -1 -2 -2 -2 -2 0 -3 2 0 2 2 1 -59 0 -87 -1 -17 -1 -26 -2 -28 -2 -5 -2 -7 -2 53 0 59 3 59 3 58 2 0 -1 -1 -1 -14 -1 -4 0 -7 0 -7 -1 0 0 -6 -1 -13 -1 -9 0 -13 0 -13 -1 0 -1 -1 -1 -2 0 -3 3 -43 0 -42 -3 1 -1 1 -1 0 0 -3 2 -6 2 -6 1 0 -1 0 -2 -1 -2 -1 0 -1 1 0 2 0 1 -1 1 -5 0 -1 -1 -5 -2 -8 -2 -4 1 -7 0 -8 0 -1 -1 -2 -1 -2 0 0 2 -4 1 -4 0 -1 -2 -5 -3 -5 -1 0 1 -1 1 -3 1 -5 0 -11 -1 -11 -2 1 0 -3 0 -7 0 -4 0 -8 0 -8 -1 -1 -1 -2 -1 -2 0 -1 1 -2 1 -7 0 -6 -2 -7 -2 -8 -1 -1 1 -2 1 -4 0 -3 -2 -5 -2 -6 -1 -1 0 -2 1 -2 0 -1 0 -3 0 -5 -1 -2 0 -3 0 -3 0 0 0 -1 0 -2 0 -1 -1 -2 -1 -2 0 0 1 -7 1 -9 0 -1 -1 -2 -1 -2 0 -1 1 -2 1 -3 0 -1 -2 -8 -2 -9 -1 0 0 -1 0 -3 -1 -2 -1 -3 -1 -4 0 -1 1 -2 1 -3 0 -1 -1 -37 -3 -37 -2 0 1 3 1 32 5 25 3 27 4 3 2 -11 -1 -45 -6 -48 -6 0 -1 -1 -2 0 -5 0 -2 1 -3 0 -3 0 1 -2 0 -4 -1 -1 0 -8 -1 -15 -2 -12 0 -13 -1 -11 -6 0 -2 0 -4 0 -4 -1 0 -3 -5 -4 -10 0 -3 -1 -6 -1 -7 -1 -1 -1 -3 0 -7 1 -4 1 -6 0 -7 -1 -2 -1 -5 1 -5 0 1 1 -4 1 -10 1 -12 2 -18 5 -21 1 -1 2 -3 2 -4 0 -1 1 -2 4 -3 7 -3 65 -1 80 2 1 0 11 0 21 1 10 0 21 0 25 1 3 0 8 1 11 1 2 0 15 1 28 1 23 2 65 4 75 4 2 0 12 0 22 0 11 1 18 0 18 0 1 -1 1 -1 3 0 1 1 5 1 8 1 4 -1 8 0 10 0 2 1 3 1 4 0 1 -1 1 -1 1 0 1 1 1 1 1 0 0 -1 0 -1 2 1 1 1 1 1 2 0 0 -1 1 -1 2 0 2 1 3 1 4 0 0 -1 1 -1 1 0 0 0 2 1 4 1 3 -1 5 0 5 0 1 2 15 2 15 1 0 -1 1 -1 2 0 1 1 2 1 2 0 0 0 1 -1 2 -1 1 0 2 1 2 1 0 0 3 1 8 0 4 0 9 1 11 1 3 1 4 1 5 0 0 0 1 -1 1 -1 1 0 1 1 1 2 -1 1 -1 1 0 0 1 -2 2 -2 2 -1 0 2 6 2 9 1 2 -1 3 -1 3 -1 0 1 1 1 2 0 1 0 3 0 5 1 3 1 4 1 7 -1 3 -2 4 -2 3 1 0 1 0 1 1 0 2 -2 2 -2 4 -1 2 2 3 2 3 1 0 -1 2 -1 3 0 1 1 2 2 2 1 1 -1 20 -1 20 1 1 0 2 0 2 -1 2 -2 2 -2 3 -1 1 2 1 2 3 1 1 -1 3 -1 8 1 9 2 80 2 81 0 1 0 5 0 10 0 5 1 20 1 34 1 l26 0 0 3 c0 2 1 4 1 4 1 0 1 1 1 3 -2 4 4 8 11 8 5 -1 5 -1 4 0 -1 2 -1 2 0 2 0 0 1 1 1 2 0 0 1 1 3 1 4 0 28 6 33 9 2 1 3 8 5 19 0 4 1 7 1 7 1 1 1 2 0 5 -1 5 -1 10 0 13 1 2 -2 11 -6 17 -2 4 -3 4 -6 4 0 0 -1 1 -1 2 0 1 0 1 -1 0 -1 -1 -1 -1 -2 0 -1 2 -4 2 -9 1z m-283 -5 c5 -1 1 -2 -12 -2 -7 0 -14 0 -15 0 -1 -1 -2 -1 -3 0 -1 1 -2 1 -7 0 -5 -2 -7 -2 -7 -1 0 1 -1 1 -1 0 0 0 -1 0 -1 1 -1 1 -2 1 18 2 9 0 20 1 22 1 3 0 6 0 6 -1z"},"ola":{"w":1005,"h":150,"d":"M626 144 c-10 -2 -23 -5 -28 -6 -15 -2 -23 -6 -44 -22 -7 -5 -17 -11 -22 -13 -5 -3 -14 -9 -21 -13 -7 -5 -20 -13 -28 -19 -47 -32 -71 -31 -93 1 -9 14 -10 16 -16 16 -5 0 -17 5 -27 12 -7 5 -9 8 -9 13 0 6 -10 13 -29 19 -9 3 -14 4 -18 2 -2 -2 -9 -2 -25 -3 -57 -3 -75 -11 -110 -51 -21 -24 -33 -35 -37 -36 -11 -1 -17 5 -27 24 -6 14 -14 24 -23 34 -9 10 -14 11 -21 6 -3 -2 -9 -5 -14 -7 -14 -5 -20 -11 -24 -26 -2 -8 -1 -13 2 -17 l2 -3 -3 -4 -3 -4 2 -3 c3 -2 3 -3 -2 -7 -10 -12 -8 -24 6 -31 l8 -4 93 0 93 0 2 5 c1 2 5 8 8 12 4 5 6 8 6 9 -1 1 -8 -4 -12 -9 -5 -7 -7 -8 -7 -5 0 6 18 23 33 31 5 3 6 3 5 5 0 3 0 3 8 2 9 0 10 -1 7 -4 -13 -9 -32 -27 -38 -38 -6 -9 -6 -8 1 -8 3 0 6 0 6 1 0 2 13 20 18 26 9 9 14 12 23 11 9 0 12 -1 25 -11 12 -9 15 -10 21 -10 4 1 4 1 10 -5 6 -6 7 -7 11 -4 2 1 2 1 6 -2 8 -7 -3 -6 132 -6 121 0 123 0 122 2 -1 3 3 8 16 21 14 13 17 15 41 24 l17 7 16 -6 c8 -3 15 -6 16 -6 1 1 -6 10 -10 12 -7 5 -14 6 -26 6 -22 -1 -37 -7 -63 -24 -19 -11 -23 -13 -28 -13 -3 1 -4 1 -5 0 -2 -3 -5 -2 -5 0 0 4 10 11 26 19 6 3 11 6 16 11 15 15 28 21 42 21 6 0 9 0 13 2 8 4 15 2 39 -12 7 -4 16 -8 19 -9 6 -1 6 -2 12 -10 8 -12 23 -27 37 -37 l11 -8 112 0 112 0 0 22 c0 18 0 22 -1 22 -3 0 -16 -5 -33 -13 -22 -10 -27 -11 -44 -12 -14 0 -47 3 -65 7 -22 4 -38 17 -50 41 -8 16 -9 17 -14 18 -3 1 -5 2 -7 6 l-4 5 -2 -2 c-5 -5 -16 5 -12 11 2 3 1 6 -4 11 l-3 3 -2 -3 c-3 -4 -4 -4 -10 2 -7 8 -12 10 -19 10 -5 -1 -5 -1 -10 3 -6 4 -9 5 -11 4 -4 -1 0 -5 17 -19 17 -15 19 -17 17 -24 -1 -4 -3 -4 -9 1 -4 4 -4 4 -6 3 -3 -2 -4 -1 -11 3 -8 6 -13 9 -17 9 -4 0 -4 -1 2 -4 6 -3 6 -4 3 -6 -3 -2 -1 -5 7 -10 3 -2 8 -6 11 -7 6 -5 7 -3 2 3 -4 4 -5 6 -2 6 1 0 4 -3 8 -8 3 -4 7 -8 7 -9 7 -6 -7 -9 -20 -5 -7 2 -9 4 -14 11 -3 7 -9 11 -21 16 l-10 4 -31 -2 c-18 -1 -33 -2 -34 -3 l-3 0 2 2 c1 1 4 2 8 3 5 0 15 6 27 15 3 3 0 4 -8 4 -4 0 -5 0 -6 1 0 2 1 2 4 2 2 0 10 2 18 4 24 6 31 6 31 0 0 -2 0 -2 4 -2 l3 0 -2 3 -2 2 3 0 c3 0 5 -1 8 -6 4 -5 9 -5 11 -1 3 5 -6 9 -31 14 -10 2 -13 3 -12 4 0 1 1 1 4 1 3 -1 5 0 7 1 3 1 8 1 12 0 5 -2 10 -2 10 0 0 6 -44 7 -73 1z m33 -10 c0 -2 -6 -3 -16 -3 -8 0 -12 1 -12 3 0 1 3 1 14 1 11 0 14 0 14 -1z m22 -43 c11 -3 19 -7 19 -10 0 -2 -11 0 -22 2 -18 5 -23 5 -47 3 -28 -2 -32 -1 -15 4 11 4 10 4 35 4 18 -1 23 -1 30 -3z m-416 -16 c4 -2 2 -3 -5 -4 -13 -2 -24 -2 -24 0 0 5 19 7 29 4z m536 -35 c11 -6 17 -18 12 -26 -4 -6 -10 -5 -16 3 -4 5 -10 14 -10 14 0 0 3 -1 6 -2 7 -2 7 -2 2 7 -2 4 -4 7 -4 7 0 2 6 0 10 -3z m28 -24 c5 -2 10 -6 12 -10 2 -5 -1 -4 -7 1 -4 4 -4 4 -8 3 -2 -1 -3 -1 -3 -1 -1 0 -2 2 -3 5 l-2 4 3 0 c2 0 5 -1 8 -2z M607 11 l-10 -8 5 -1 c6 0 9 3 14 12 3 7 3 7 -9 -3z"},"logo":{"w":695,"h":266,"d":"M21 263 c-21 -5 -26 -35 -7 -46 11 -7 28 -4 36 4 17 20 -2 48 -29 42z M434 209 c-11 -3 -17 -18 -14 -30 5 -19 36 -22 45 -4 10 20 -9 41 -31 34z M356 203 c-5 -2 -11 -7 -14 -12 -2 -5 -2 -7 -2 -29 l0 -23 -4 4 c-9 8 -18 11 -32 11 -38 0 -65 -35 -61 -81 5 -55 63 -80 96 -42 l4 4 1 -4 c6 -19 36 -19 42 0 2 5 1 152 -1 157 -3 11 -17 18 -29 15z m-30 -93 c16 -8 19 -34 6 -47 -14 -15 -36 -8 -42 13 -6 23 16 44 36 34z M21 200 c-7 -3 -11 -6 -14 -12 l-3 -6 0 -83 c0 -87 0 -89 5 -94 1 -2 1 -2 4 1 4 4 10 5 14 3 2 -1 2 -1 3 3 0 4 5 10 9 11 3 0 3 0 3 4 -2 7 3 14 11 16 l3 0 0 33 c0 71 -1 108 -3 112 -6 11 -21 17 -32 12z M552 155 c-54 -9 -75 -81 -35 -121 22 -22 56 -26 86 -10 12 6 25 19 25 26 0 4 -2 5 -14 8 -24 5 -22 5 -31 -1 -14 -10 -32 -5 -37 11 -1 2 -2 5 -1 5 0 1 19 1 42 1 l41 0 3 2 c2 3 2 3 2 11 -1 46 -36 75 -81 68z m19 -33 c5 -1 11 -8 13 -14 2 -7 3 -7 -19 -7 -23 0 -22 0 -20 7 2 5 9 14 13 14 5 1 9 1 13 0z M162 152 c-11 -2 -17 -6 -24 -15 l-4 -5 -1 3 c-3 16 -30 20 -40 6 l-2 -4 0 -52 c0 -52 0 -53 2 -57 9 -16 31 -17 41 -1 l3 5 0 31 c0 21 0 32 1 35 1 4 8 12 13 13 1 0 3 0 4 1 2 0 8 -2 11 -5 6 -5 6 -6 7 -42 1 -31 1 -33 3 -37 9 -18 37 -16 42 4 3 8 2 73 -1 84 -7 28 -29 42 -55 36z M439 151 c-6 -1 -11 -5 -15 -10 l-2 -4 -1 -50 c0 -44 0 -50 2 -54 7 -19 32 -21 42 -2 3 4 4 26 2 75 l-1 30 -2 4 c-5 9 -15 13 -25 11z M663 59 c-18 -9 -15 -38 5 -41 18 -2 31 16 22 32 -5 10 -19 14 -27 9z"},"t1":{"w":3673,"u":1000,"d":"M217 11C362 11 426 -57 426 -203V-720H227V-215C227 -179 226 -178 217 -178C208 -178 207 -180 207 -215V-720H9V-203C9 -60 63 11 217 11ZM645 13C751 13 807 -20 832 -76C844 -104 850 -137 850 -175V-180C850 -243 835 -285 792 -318C772 -334 743 -351 707 -367C664 -387 644 -398 637 -407C634 -411 632 -417 632 -424V-428C632 -443 638 -450 647 -450C659 -450 662 -444 662 -417V-392H850V-430C850 -496 828 -546 766 -574C737 -587 696 -595 642 -595C508 -595 440 -536 440 -423V-418C440 -359 456 -320 496 -289C516 -273 544 -257 577 -241C628 -218 649 -207 657 -195C660 -188 662 -182 662 -171C662 -151 658 -147 646 -147C637 -147 632 -154 632 -169V-211H437V-155C437 -83 460 -33 520 -6C551 6 591 13 645 13ZM1092 -77 1113 0H1271V-585H1078V-192C1078 -168 1078 -160 1067 -160C1059 -160 1058 -165 1058 -190V-585H863V-157C863 -39 899 9 989 9C1049 9 1080 -18 1092 -77ZM1513 -78 1531 0H1695V-424C1695 -510 1672 -557 1613 -578C1585 -589 1547 -594 1497 -594C1355 -594 1292 -542 1292 -419V-351H1486V-421C1486 -441 1489 -444 1497 -444C1505 -444 1507 -442 1507 -423V-391C1507 -366 1504 -355 1491 -348C1484 -345 1473 -341 1458 -337C1400 -320 1356 -309 1325 -282C1300 -259 1287 -230 1287 -171V-117C1287 -21 1329 13 1405 13C1467 13 1504 -8 1513 -78ZM1496 -133C1485 -133 1485 -140 1485 -153V-230C1485 -245 1486 -248 1491 -252C1496 -256 1502 -257 1505 -260L1507 -262V-151C1507 -139 1504 -133 1496 -133ZM1715 0H1904V-272C1904 -315 1909 -319 1952 -319H1992V-591H1973C1918 -591 1892 -582 1881 -544C1877 -524 1874 -496 1874 -457V-448L1855 -585H1715ZM2110 -572C2170 -572 2197 -582 2208 -611C2213 -626 2216 -646 2216 -673C2216 -727 2207 -753 2176 -765C2161 -770 2139 -773 2110 -773C2054 -773 2026 -763 2014 -735C2009 -720 2006 -700 2006 -673C2006 -618 2014 -591 2045 -580C2060 -575 2082 -572 2110 -572ZM2010 -583V0H2212V-584C2193 -564 2174 -555 2111 -555C2049 -555 2027 -564 2010 -583ZM2433 12C2575 12 2636 -45 2636 -187V-391C2636 -530 2568 -593 2433 -593C2303 -593 2230 -532 2230 -391V-187C2230 -45 2294 12 2433 12ZM2433 -153C2425 -153 2422 -156 2422 -181V-405C2422 -432 2425 -434 2433 -434C2441 -434 2444 -432 2444 -405V-181C2444 -156 2441 -153 2433 -153ZM2854 13C2960 13 3016 -20 3041 -76C3053 -104 3059 -137 3059 -175V-180C3059 -243 3044 -285 3001 -318C2981 -334 2952 -351 2916 -367C2873 -387 2853 -398 2846 -407C2843 -411 2841 -417 2841 -424V-428C2841 -443 2847 -450 2856 -450C2868 -450 2871 -444 2871 -417V-392H3059V-430C3059 -496 3037 -546 2975 -574C2946 -587 2905 -595 2851 -595C2717 -595 2649 -536 2649 -423V-418C2649 -359 2665 -320 2705 -289C2725 -273 2753 -257 2786 -241C2837 -218 2858 -207 2866 -195C2869 -188 2871 -182 2871 -171C2871 -151 2867 -147 2855 -147C2846 -147 2841 -154 2841 -169V-211H2646V-155C2646 -83 2669 -33 2729 -6C2760 6 2800 13 2854 13ZM3275 195H3346C3422 195 3472 189 3505 164C3539 139 3559 89 3576 -2L3685 -585H3490L3472 -442L3463 -198L3458 -443L3439 -585H3237L3358 -15C3354 14 3348 16 3316 16H3275Z"},"t2":{"w":4401,"u":1000,"d":"M209 12C360 12 412 -54 412 -184V-271H220V-191C220 -159 220 -155 211 -155C202 -155 200 -159 200 -192V-389C200 -428 202 -432 211 -432C219 -432 220 -429 220 -389V-320H412V-402C412 -533 354 -593 219 -593C85 -593 8 -529 8 -391V-187C8 -48 63 12 209 12ZM630 12C772 12 833 -45 833 -187V-391C833 -530 765 -593 630 -593C500 -593 427 -532 427 -391V-187C427 -45 491 12 630 12ZM630 -153C622 -153 619 -156 619 -181V-405C619 -432 622 -434 630 -434C638 -434 641 -432 641 -405V-181C641 -156 638 -153 630 -153ZM1048 0V-394C1048 -423 1050 -426 1059 -426C1068 -426 1069 -423 1069 -394V0H1264V-430C1264 -544 1226 -592 1148 -592C1084 -592 1049 -562 1034 -506L1012 -585H851V0ZM1560 0V-187H1550C1514 -187 1510 -191 1510 -229V-390H1560V-585H1510V-688H1339C1339 -646 1338 -626 1333 -607C1330 -595 1323 -588 1314 -584C1307 -581 1295 -580 1278 -580V-390H1318V-164C1318 -77 1336 -33 1386 -14C1411 -5 1445 0 1489 0ZM1576 0H1765V-272C1765 -315 1770 -319 1813 -319H1853V-591H1834C1779 -591 1753 -582 1742 -544C1738 -524 1735 -496 1735 -457V-448L1716 -585H1576ZM2093 -78 2111 0H2275V-424C2275 -510 2252 -557 2193 -578C2165 -589 2127 -594 2077 -594C1935 -594 1872 -542 1872 -419V-351H2066V-421C2066 -441 2069 -444 2077 -444C2085 -444 2087 -442 2087 -423V-391C2087 -366 2084 -355 2071 -348C2064 -345 2053 -341 2038 -337C1980 -320 1936 -309 1905 -282C1880 -259 1867 -230 1867 -171V-117C1867 -21 1909 13 1985 13C2047 13 2084 -8 2093 -78ZM2076 -133C2065 -133 2065 -140 2065 -153V-230C2065 -245 2066 -248 2071 -252C2076 -256 2082 -257 2085 -260L2087 -262V-151C2087 -139 2084 -133 2076 -133ZM2495 13C2601 13 2657 -20 2682 -76C2694 -104 2700 -137 2700 -175V-180C2700 -243 2685 -285 2642 -318C2622 -334 2593 -351 2557 -367C2514 -387 2494 -398 2487 -407C2484 -411 2482 -417 2482 -424V-428C2482 -443 2488 -450 2497 -450C2509 -450 2512 -444 2512 -417V-392H2700V-430C2700 -496 2678 -546 2616 -574C2587 -587 2546 -595 2492 -595C2358 -595 2290 -536 2290 -423V-418C2290 -359 2306 -320 2346 -289C2366 -273 2394 -257 2427 -241C2478 -218 2499 -207 2507 -195C2510 -188 2512 -182 2512 -171C2512 -151 2508 -147 2496 -147C2487 -147 2482 -154 2482 -169V-211H2287V-155C2287 -83 2310 -33 2370 -6C2401 6 2441 13 2495 13ZM3117 -188V-225H2924V-202C2924 -156 2925 -148 2914 -148C2905 -148 2902 -149 2902 -188V-246H3117V-392C3117 -529 3055 -593 2914 -593C2785 -593 2712 -529 2712 -396V-193C2712 -103 2733 -42 2793 -11C2822 4 2864 12 2919 12C3020 12 3075 -23 3099 -83C3111 -114 3117 -148 3117 -188ZM2902 -352V-394C2902 -432 2903 -438 2915 -438C2926 -438 2927 -435 2927 -400V-352ZM3189 -601H3294C3294 -620 3297 -632 3313 -632C3332 -632 3351 -618 3375 -607C3387 -600 3401 -598 3417 -598C3461 -598 3487 -612 3499 -663C3504 -688 3508 -724 3508 -772H3400C3400 -756 3396 -746 3381 -746C3365 -746 3347 -758 3322 -769C3310 -773 3296 -776 3280 -776C3234 -776 3208 -759 3197 -708C3192 -683 3189 -648 3189 -601ZM3332 0V-394C3332 -423 3334 -426 3343 -426C3352 -426 3353 -423 3353 -394V0H3548V-430C3548 -544 3510 -592 3432 -592C3368 -592 3333 -562 3318 -506L3296 -585H3135V0ZM3790 -78 3808 0H3972V-424C3972 -510 3949 -557 3890 -578C3862 -589 3824 -594 3774 -594C3632 -594 3569 -542 3569 -419V-351H3763V-421C3763 -441 3766 -444 3774 -444C3782 -444 3784 -442 3784 -423V-391C3784 -366 3781 -355 3768 -348C3761 -345 3750 -341 3735 -337C3677 -320 3633 -309 3602 -282C3577 -259 3564 -230 3564 -171V-117C3564 -21 3606 13 3682 13C3744 13 3781 -8 3790 -78ZM3773 -133C3762 -133 3762 -140 3762 -153V-230C3762 -245 3763 -248 3768 -252C3773 -256 3779 -257 3782 -260L3784 -262V-151C3784 -139 3781 -133 3773 -133ZM4192 13C4298 13 4354 -20 4379 -76C4391 -104 4397 -137 4397 -175V-180C4397 -243 4382 -285 4339 -318C4319 -334 4290 -351 4254 -367C4211 -387 4191 -398 4184 -407C4181 -411 4179 -417 4179 -424V-428C4179 -443 4185 -450 4194 -450C4206 -450 4209 -444 4209 -417V-392H4397V-430C4397 -496 4375 -546 4313 -574C4284 -587 4243 -595 4189 -595C4055 -595 3987 -536 3987 -423V-418C3987 -359 4003 -320 4043 -289C4063 -273 4091 -257 4124 -241C4175 -218 4196 -207 4204 -195C4207 -188 4209 -182 4209 -171C4209 -151 4205 -147 4193 -147C4184 -147 4179 -154 4179 -169V-211H3984V-155C3984 -83 4007 -33 4067 -6C4098 6 4138 13 4192 13Z"},"t3":{"w":3501,"u":1000,"d":"M283 -533H358V-720H6V-533H81V0H283ZM602 -77 623 0H781V-585H588V-192C588 -168 588 -160 577 -160C569 -160 568 -165 568 -190V-585H373V-157C373 -39 409 9 499 9C559 9 590 -18 602 -77ZM1209 -78 1227 0H1391V-424C1391 -510 1368 -557 1309 -578C1281 -589 1243 -594 1193 -594C1051 -594 988 -542 988 -419V-351H1182V-421C1182 -441 1185 -444 1193 -444C1201 -444 1203 -442 1203 -423V-391C1203 -366 1200 -355 1187 -348C1180 -345 1169 -341 1154 -337C1096 -320 1052 -309 1021 -282C996 -259 983 -230 983 -171V-117C983 -21 1025 13 1101 13C1163 13 1200 -8 1209 -78ZM1192 -133C1181 -133 1181 -140 1181 -153V-230C1181 -245 1182 -248 1187 -252C1192 -256 1198 -257 1201 -260L1203 -262V-151C1203 -139 1200 -133 1192 -133ZM1610 12C1761 12 1813 -54 1813 -184V-271H1621V-191C1621 -159 1621 -155 1612 -155C1603 -155 1601 -159 1601 -192V-389C1601 -428 1603 -432 1612 -432C1620 -432 1621 -429 1621 -389V-320H1813V-402C1813 -533 1755 -593 1620 -593C1486 -593 1409 -529 1409 -391V-187C1409 -48 1464 12 1610 12ZM2029 12C2180 12 2232 -54 2232 -184V-271H2040V-191C2040 -159 2040 -155 2031 -155C2022 -155 2020 -159 2020 -192V-389C2020 -428 2022 -432 2031 -432C2039 -432 2040 -429 2040 -389V-320H2232V-402C2232 -533 2174 -593 2039 -593C1905 -593 1828 -529 1828 -391V-187C1828 -48 1883 12 2029 12ZM2652 -188V-225H2459V-202C2459 -156 2460 -148 2449 -148C2440 -148 2437 -149 2437 -188V-246H2652V-392C2652 -529 2590 -593 2449 -593C2320 -593 2247 -529 2247 -396V-193C2247 -103 2268 -42 2328 -11C2357 4 2399 12 2454 12C2555 12 2610 -23 2634 -83C2646 -114 2652 -148 2652 -188ZM2437 -352V-394C2437 -432 2438 -438 2450 -438C2461 -438 2462 -435 2462 -400V-352ZM2870 13C2976 13 3032 -20 3057 -76C3069 -104 3075 -137 3075 -175V-180C3075 -243 3060 -285 3017 -318C2997 -334 2968 -351 2932 -367C2889 -387 2869 -398 2862 -407C2859 -411 2857 -417 2857 -424V-428C2857 -443 2863 -450 2872 -450C2884 -450 2887 -444 2887 -417V-392H3075V-430C3075 -496 3053 -546 2991 -574C2962 -587 2921 -595 2867 -595C2733 -595 2665 -536 2665 -423V-418C2665 -359 2681 -320 2721 -289C2741 -273 2769 -257 2802 -241C2853 -218 2874 -207 2882 -195C2885 -188 2887 -182 2887 -171C2887 -151 2883 -147 2871 -147C2862 -147 2857 -154 2857 -169V-211H2662V-155C2662 -83 2685 -33 2745 -6C2776 6 2816 13 2870 13ZM3290 12C3432 12 3493 -45 3493 -187V-391C3493 -530 3425 -593 3290 -593C3160 -593 3087 -532 3087 -391V-187C3087 -45 3151 12 3290 12ZM3290 -153C3282 -153 3279 -156 3279 -181V-405C3279 -432 3282 -434 3290 -434C3298 -434 3301 -432 3301 -405V-181C3301 -156 3298 -153 3290 -153Z"},"m1":{"w":5721,"u":1000,"d":"M182 -702C115 -704 115 -598 182 -600C222 -601 251 -589 269 -554C295 -495 289 -426 270 -363C241 -428 142 -439 86 -398C-37 -332 -142 -46 78 -54C354 -70 541 -678 182 -702ZM241 -288C219 -246 190 -206 156 -179C125 -155 81 -134 44 -147C30 -167 44 -200 52 -222C69 -270 169 -412 205 -320C212 -302 229 -295 245 -297C243 -294 242 -291 241 -288ZM934 -326C919 -336 898 -331 888 -315C863 -277 830 -245 792 -220C717 -173 587 -136 520 -209C516 -215 513 -222 511 -229C571 -204 678 -257 687 -335C693 -383 673 -442 594 -443C514 -445 421 -346 421 -248C421 -185 440 -100 596 -95C677 -93 767 -126 828 -165C861 -191 992 -282 934 -326ZM604 -358C633 -337 598 -285 569 -280C533 -269 520 -296 528 -321C546 -347 573 -364 604 -358ZM1124 -725C1146 -787 1047 -817 1031 -753C973 -528 891 -309 855 -78C816 123 989 93 947 -4C899 -146 1076 -565 1124 -725ZM1866 -641C1817 -614 1766 -567 1727 -514C1727 -514 1727 -514 1727 -514C1731 -545 1732 -577 1727 -611L1727 -612C1723 -637 1699 -654 1673 -650C1648 -646 1631 -622 1635 -596L1635 -596C1637 -585 1638 -573 1638 -562C1638 -550 1637 -537 1636 -524C1633 -499 1628 -473 1621 -447C1608 -395 1591 -342 1572 -290C1553 -237 1533 -185 1512 -132L1450 25C1441 47 1452 72 1474 81C1496 90 1521 79 1530 57L1530 57L1594 -100C1611 -144 1629 -187 1646 -232C1647 -233 1647 -235 1648 -237C1648 -238 1648 -238 1649 -239C1651 -246 1654 -252 1656 -259C1662 -275 1668 -290 1673 -306C1710 -398 1762 -486 1839 -544C1974 -638 2127 -620 2049 -422C2005 -317 1911 -222 1802 -188C1757 -174 1736 -199 1755 -242C1765 -283 1847 -313 1808 -362C1731 -439 1584 -174 1722 -114C1908 -51 2140 -326 2143 -501C2153 -686 1996 -715 1866 -641ZM2418 -725C2440 -787 2341 -817 2325 -753C2267 -528 2185 -309 2149 -78C2110 123 2283 93 2241 -4C2193 -146 2370 -565 2418 -725ZM2945 -323C2931 -336 2909 -336 2896 -323C2842 -264 2595 -114 2736 -307C2762 -336 2739 -371 2711 -378C2712 -398 2705 -417 2687 -430C2598 -492 2420 -390 2373 -288C2332 -198 2394 -129 2478 -148C2534 -159 2578 -187 2617 -223C2621 -169 2654 -126 2731 -138C2775 -148 3003 -272 2945 -323ZM2631 -377C2631 -376 2631 -376 2631 -375C2631 -376 2631 -377 2631 -377ZM2470 -211C2438 -211 2434 -235 2446 -262C2467 -308 2519 -330 2565 -350C2582 -357 2611 -363 2627 -364C2626 -361 2624 -358 2623 -356C2611 -337 2619 -317 2633 -307C2633 -305 2632 -304 2632 -303C2589 -256 2531 -213 2470 -211ZM3538 -323C3482 -270 3405 -189 3325 -192C3282 -206 3303 -271 3290 -307C3281 -359 3222 -386 3174 -373C3130 -362 3095 -330 3066 -302C3019 -259 2980 -199 2932 -155C2944 -201 2965 -247 2983 -290C3006 -340 2930 -377 2905 -327C2875 -255 2822 -163 2844 -83C2867 -26 2941 -43 2974 -78C3049 -141 3109 -270 3198 -301C3217 -303 3220 -295 3223 -275C3235 2 3478 -155 3592 -272C3625 -308 3571 -358 3538 -323ZM4188 -323C4132 -270 4055 -189 3975 -192C3932 -206 3953 -271 3940 -307C3931 -359 3872 -386 3824 -373C3780 -362 3745 -330 3716 -302C3669 -259 3630 -199 3582 -155C3594 -201 3615 -247 3633 -290C3656 -340 3580 -377 3555 -327C3525 -255 3472 -163 3494 -83C3517 -26 3591 -43 3624 -78C3699 -141 3759 -270 3848 -301C3867 -303 3870 -295 3873 -275C3885 2 4128 -155 4242 -272C4275 -308 4221 -358 4188 -323ZM4490 -320C4477 -334 4455 -334 4441 -321L4440 -321C4420 -301 4398 -282 4374 -267C4351 -252 4326 -239 4302 -233C4290 -230 4279 -228 4271 -229C4267 -230 4264 -230 4262 -231C4261 -232 4261 -233 4260 -233C4260 -234 4260 -235 4259 -238C4259 -241 4259 -245 4259 -250C4260 -259 4263 -271 4267 -283L4268 -284C4268 -285 4268 -285 4268 -286C4275 -309 4262 -333 4239 -339C4216 -346 4192 -333 4185 -310C4180 -293 4176 -275 4175 -254C4175 -244 4176 -232 4178 -220C4181 -208 4186 -195 4195 -183C4204 -172 4217 -163 4229 -157C4242 -152 4254 -150 4266 -149C4288 -148 4307 -153 4325 -158C4342 -164 4358 -171 4373 -179C4388 -187 4403 -196 4416 -206C4443 -226 4468 -248 4490 -272C4503 -285 4503 -306 4490 -320ZM4306 -446C4327 -466 4327 -500 4306 -520C4286 -541 4253 -541 4232 -520C4211 -500 4211 -466 4232 -446C4253 -425 4286 -425 4306 -446ZM5083 -323C5027 -270 4950 -189 4870 -192C4827 -206 4848 -271 4835 -307C4826 -359 4767 -386 4719 -373C4675 -362 4640 -330 4611 -302C4564 -259 4525 -199 4477 -155C4489 -201 4510 -247 4528 -290C4551 -340 4475 -377 4450 -327C4420 -255 4367 -163 4389 -83C4412 -26 4486 -43 4519 -78C4594 -141 4654 -270 4743 -301C4762 -303 4765 -295 4768 -275C4780 2 5023 -155 5137 -272C5170 -308 5116 -358 5083 -323ZM5476 -256C5463 -251 5451 -247 5439 -242C5446 -289 5451 -339 5455 -393C5462 -446 5379 -459 5370 -406C5370 -405 5370 -405 5370 -405C5369 -400 5367 -394 5365 -388C5281 -564 4979 -287 5073 -156C5126 -69 5258 -159 5343 -258C5341 -237 5337 -217 5334 -197C4377 240 5236 791 5425 -162C5483 -186 5548 -210 5620 -233C5659 -245 5699 -255 5739 -261C5759 -263 5773 -282 5770 -302C5763 -381 5524 -269 5476 -256ZM5142 -190C5103 -223 5260 -422 5295 -330C5296 -318 5301 -309 5308 -303C5250 -239 5170 -180 5142 -190ZM5318 -114C5156 588 4617 230 5318 -114Z"},"m2":{"w":5326,"u":1000,"d":"M554 -323C540 -336 518 -336 505 -323C451 -264 204 -114 345 -307C371 -336 348 -371 320 -378C321 -398 314 -417 296 -430C207 -492 29 -390 -18 -288C-59 -198 3 -129 87 -148C143 -159 187 -187 226 -223C230 -169 263 -126 340 -138C384 -148 612 -272 554 -323ZM240 -377C240 -376 240 -376 240 -375C240 -376 240 -377 240 -377ZM79 -211C47 -211 43 -235 55 -262C76 -308 128 -330 174 -350C191 -357 220 -363 236 -364C235 -361 233 -358 232 -356C220 -337 228 -317 242 -307C242 -305 241 -304 241 -303C198 -256 140 -213 79 -211ZM729 -725C751 -787 652 -817 636 -753C578 -528 496 -309 460 -78C421 123 594 93 552 -4C504 -146 681 -565 729 -725ZM1471 -641C1422 -614 1371 -567 1332 -514C1332 -514 1332 -514 1332 -514C1336 -545 1337 -577 1332 -611L1332 -612C1328 -637 1304 -654 1278 -650C1253 -646 1236 -622 1240 -596L1240 -596C1242 -585 1243 -573 1243 -562C1243 -550 1242 -537 1241 -524C1238 -499 1233 -473 1226 -447C1213 -395 1196 -342 1177 -290C1158 -237 1138 -185 1117 -132L1055 25C1046 47 1057 72 1079 81C1101 90 1126 79 1135 57L1135 57L1199 -100C1216 -144 1234 -187 1251 -232C1252 -233 1252 -235 1253 -237C1253 -238 1253 -238 1254 -239C1256 -246 1259 -252 1261 -259C1267 -275 1273 -290 1278 -306C1315 -398 1367 -486 1444 -544C1579 -638 1732 -620 1654 -422C1610 -317 1516 -222 1407 -188C1362 -174 1341 -199 1360 -242C1370 -283 1452 -313 1413 -362C1336 -439 1189 -174 1327 -114C1513 -51 1745 -326 1748 -501C1758 -686 1601 -715 1471 -641ZM2023 -725C2045 -787 1946 -817 1930 -753C1872 -528 1790 -309 1754 -78C1715 123 1888 93 1846 -4C1798 -146 1975 -565 2023 -725ZM2550 -323C2536 -336 2514 -336 2501 -323C2447 -264 2200 -114 2341 -307C2367 -336 2344 -371 2316 -378C2317 -398 2310 -417 2292 -430C2203 -492 2025 -390 1978 -288C1937 -198 1999 -129 2083 -148C2139 -159 2183 -187 2222 -223C2226 -169 2259 -126 2336 -138C2380 -148 2608 -272 2550 -323ZM2236 -377C2236 -376 2236 -376 2236 -375C2236 -376 2236 -377 2236 -377ZM2075 -211C2043 -211 2039 -235 2051 -262C2072 -308 2124 -330 2170 -350C2187 -357 2216 -363 2232 -364C2231 -361 2229 -358 2228 -356C2216 -337 2224 -317 2238 -307C2238 -305 2237 -304 2237 -303C2194 -256 2136 -213 2075 -211ZM3143 -323C3087 -270 3010 -189 2930 -192C2887 -206 2908 -271 2895 -307C2886 -359 2827 -386 2779 -373C2735 -362 2700 -330 2671 -302C2624 -259 2585 -199 2537 -155C2549 -201 2570 -247 2588 -290C2611 -340 2535 -377 2510 -327C2480 -255 2427 -163 2449 -83C2472 -26 2546 -43 2579 -78C2654 -141 2714 -270 2803 -301C2822 -303 2825 -295 2828 -275C2840 2 3083 -155 3197 -272C3230 -308 3176 -358 3143 -323ZM3793 -323C3737 -270 3660 -189 3580 -192C3537 -206 3558 -271 3545 -307C3536 -359 3477 -386 3429 -373C3385 -362 3350 -330 3321 -302C3274 -259 3235 -199 3187 -155C3199 -201 3220 -247 3238 -290C3261 -340 3185 -377 3160 -327C3130 -255 3077 -163 3099 -83C3122 -26 3196 -43 3229 -78C3304 -141 3364 -270 3453 -301C3472 -303 3475 -295 3478 -275C3490 2 3733 -155 3847 -272C3880 -308 3826 -358 3793 -323ZM4095 -320C4082 -334 4060 -334 4046 -321L4045 -321C4025 -301 4003 -282 3979 -267C3956 -252 3931 -239 3907 -233C3895 -230 3884 -228 3876 -229C3872 -230 3869 -230 3867 -231C3866 -232 3866 -233 3865 -233C3865 -234 3865 -235 3864 -238C3864 -241 3864 -245 3864 -250C3865 -259 3868 -271 3872 -283L3873 -284C3873 -285 3873 -285 3873 -286C3880 -309 3867 -333 3844 -339C3821 -346 3797 -333 3790 -310C3785 -293 3781 -275 3780 -254C3780 -244 3781 -232 3783 -220C3786 -208 3791 -195 3800 -183C3809 -172 3822 -163 3834 -157C3847 -152 3859 -150 3871 -149C3893 -148 3912 -153 3930 -158C3947 -164 3963 -171 3978 -179C3993 -187 4008 -196 4021 -206C4048 -226 4073 -248 4095 -272C4108 -285 4108 -306 4095 -320ZM3911 -446C3932 -466 3932 -500 3911 -520C3891 -541 3858 -541 3837 -520C3816 -500 3816 -466 3837 -446C3858 -425 3891 -425 3911 -446ZM4688 -323C4632 -270 4555 -189 4475 -192C4432 -206 4453 -271 4440 -307C4431 -359 4372 -386 4324 -373C4280 -362 4245 -330 4216 -302C4169 -259 4130 -199 4082 -155C4094 -201 4115 -247 4133 -290C4156 -340 4080 -377 4055 -327C4025 -255 3972 -163 3994 -83C4017 -26 4091 -43 4124 -78C4199 -141 4259 -270 4348 -301C4367 -303 4370 -295 4373 -275C4385 2 4628 -155 4742 -272C4775 -308 4721 -358 4688 -323ZM5081 -256C5068 -251 5056 -247 5044 -242C5051 -289 5056 -339 5060 -393C5067 -446 4984 -459 4975 -406C4975 -405 4975 -405 4975 -405C4974 -400 4972 -394 4970 -388C4886 -564 4584 -287 4678 -156C4731 -69 4863 -159 4948 -258C4946 -237 4942 -217 4939 -197C3982 240 4841 791 5030 -162C5088 -186 5153 -210 5225 -233C5264 -245 5304 -255 5344 -261C5364 -263 5378 -282 5375 -302C5368 -381 5129 -269 5081 -256ZM4747 -190C4708 -223 4865 -422 4900 -330C4901 -318 4906 -309 4913 -303C4855 -239 4775 -180 4747 -190ZM4923 -114C4761 588 4222 230 4923 -114Z"}};
+// ── IMAGEN DE ACCESOS (se arma en el dispositivo; no se envía a ningún lado) ──
+async function imagenAccesos(lista, individual) {
+  await Promise.all(["700 40px 'DM Sans'", "500 30px 'DM Sans'"].map(f => document.fonts.load(f))).catch(() => {});
+  const W = 1080, TOP = 560, FILA = individual ? 330 : 118, PIE = individual ? 640 : 190;
+  const H = TOP + lista.length * FILA + PIE;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d");
+  const caja = (c, X, Y, w, a, r) => { x.fillStyle = c; x.beginPath(); x.roundRect(X, Y, w, a, r); x.fill(); };
+  // trazo vectorizado (eje Y invertido) estirado a w × a
+  const trazo = (t, X, Y, w, a, color, giro) => {
+    x.save(); x.translate(X, Y); if (giro) x.rotate(giro);
+    x.scale(w / t.w, a / t.h); x.translate(0, t.h); x.scale(1, -1);
+    x.fillStyle = color; x.fill(new Path2D(t.d)); x.restore();
+  };
+  const titulo = (t, X, base, px, color) => { x.save(); x.translate(X, base); x.scale(px / t.u, px / t.u); x.fillStyle = color; x.fill(new Path2D(t.d)); x.restore(); return t.w * px / t.u; };
+  const texto = (s, X, Y, px, peso, color, max) => {
+    do { x.font = `${peso} ${px}px 'DM Sans', sans-serif`; } while (max && x.measureText(s).width > max && --px > 18);
+    x.fillStyle = color; x.fillText(s, X, Y);
+  };
+  x.fillStyle = "#1667c3"; x.fillRect(0, 0, W, H);
+  trazo(TRAZOS.i, 850, 40, 150, 556, "#ed168c", .12);
+  trazo(TRAZOS.logo, 64, 56, 150, 150 * TRAZOS.logo.h / TRAZOS.logo.w, "#f4f2ef");
+  if (individual) titulo(TRAZOS.t3, 60, 280, 150, "#f4f2ef");
+  else { titulo(TRAZOS.t1, 60, 218, 104, "#f4f2ef"); titulo(TRAZOS.t2, 60, 346, 104, "#f4f2ef"); }
+  const m = individual ? TRAZOS.m2 : TRAZOS.m1, my = individual ? 390 : 440, mw = m.w * 76 / m.u;
+  trazo(TRAZOS.pincel, 46, my - 68, mw + 64, 98, "#fbcc5e");
+  titulo(m, 76, my, 76, "#303435");
+  trazo(TRAZOS.ola, -4, TOP - 92, W + 8, 70, "#f4f2ef");
+  x.fillStyle = "#f4f2ef"; x.fillRect(0, TOP - 23, W, H);
+  lista.forEach((c, n) => {
+    const y = TOP + n * FILA, u = limpio(c.username) || "sin usuario", k = limpio(claveVisible(c)) || "sin clave";
+    caja("#fff", 48, y, W - 96, FILA - 14, 26);
+    x.fillStyle = c.color; x.beginPath(); x.arc(96, y + (individual ? 62 : 52), 15, 0, 7); x.fill();
+    if (individual) {
+      texto(c.name, 130, y + 76, 42, 700, "#303435", 840);
+      texto("Usuario", 82, y + 142, 26, 500, "#5b6163"); texto(u, 82, y + 188, 40, 700, "#1667c3", 420);
+      texto("Contraseña", 550, y + 142, 26, 500, "#5b6163"); texto(k, 550, y + 188, 40, 700, "#1667c3", 430);
+      texto(APP_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""), 82, y + 270, 30, 500, "#303435", 890);
+    } else {
+      texto(c.name, 128, y + 63, 32, 700, "#303435", 360);
+      texto("Usuario", 510, y + 38, 21, 500, "#5b6163"); texto(u, 510, y + 76, 31, 700, "#1667c3", 235);
+      texto("Contraseña", 765, y + 38, 21, 500, "#5b6163"); texto(k, 765, y + 76, 31, 700, "#1667c3", 235);
+    }
   });
-  const [showNew, setShowNew] = useState(false);
-  const [saving, setSaving] = useState(false);
-  async function addClient() {
-    if (!newC.name || !newC.username || !newC.password) return;
-    const c = {
-      ...newC,
-      id: Date.now().toString(),
-      accounts: {
-        instagram: "",
-        linkedin: ""
-      },
-      posts: [],
-      scripts: []
-    };
-    await upsertClient(c);
-    setLocalClients(p => [...p, c]);
-    setNewC({
-      name: "",
-      username: "",
-      password: "",
-      guestPassword: "",
-      color: COLORS[localClients.length % COLORS.length]
+  if (individual) {
+    let y = TOP + FILA + 44;
+    texto("Para qué sirve", 54, y, 36, 700, "#1667c3");
+    texto("Ves todo el contenido que preparamos para tu marca,", 54, y + 46, 30, 500, "#303435", 970);
+    texto("ordenado y siempre actualizado.", 54, y + 86, 30, 500, "#303435", 970);
+    y += 156;
+    texto("Qué podés hacer", 54, y, 36, 700, "#1667c3");
+    ["Ver el calendario: qué se publica y qué día", "Leer los guiones antes de grabar", "Ver cómo va a quedar el feed", "Dejar comentarios: nos llega el aviso"].forEach((t, n) => {
+      x.fillStyle = "#ed168c"; x.beginPath(); x.arc(66, y + 44 + n * 48, 9, 0, 7); x.fill();
+      texto(t, 92, y + 54 + n * 48, 30, 500, "#303435", 930);
     });
-    setShowNew(false);
   }
-  async function delClient(id) {
-    if (id === "admin") return;
-    if (!window.confirm("¿Eliminar este cliente y todos sus datos?")) return;
-    await deleteClient(id);
-    setLocalClients(p => p.filter(c => c.id !== id));
+  texto(individual ? "Guardá esta imagen y no la compartas." : "Uso interno de Indie. No reenviar a clientes.", 54, H - 112, 30, 700, "#303435");
+  texto(individual ? "¿Dudas? Escribinos a hola@indieagency.com.ar" : APP_URL.replace(/^https?:\/\//, "").replace(/\/$/, "") + "  ·  " + new Date().toLocaleDateString("es-AR"), 54, H - 66, 26, 500, "#5b6163", 970);
+  return new Promise(r => cv.toBlob(r, "image/png"));
+}
+async function entregarImagen(blob, nombre) {
+  const f = new File([blob], nombre, { type: "image/png" });
+  // En el celular abre "Compartir" (WhatsApp, Fotos…); en la compu se descarga
+  if (matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [f] })) {
+    try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; }
   }
-  function upd(id, f, v) {
-    setLocalClients(p => p.map(c => c.id === id ? {
-      ...c,
-      [f]: v
-    } : c));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+
+// ── USUARIOS Y CONTRASEÑAS (solo administradora) ──────────────────────────────
+function AdminPanel({ clients, onChange, onClose }) {
+  const [abierto, setAbierto] = useState(null);
+  const [f, setF] = useState(null);
+  const [err, setErr] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [copiado, setCopiado] = useState(null);
+  const set = (k, v) => setF(x => ({ ...x, [k]: v }));
+  function abrir(c) {
+    setErr("");
+    if (abierto === (c ? c.id : "nuevo")) { setAbierto(null); return; }
+    setAbierto(c ? c.id : "nuevo");
+    setF(c ? { name: c.name, username: c.username, clave: claveVisible(c), color: c.color }
+           : { name: "", username: "", clave: "", color: COLORS[clients.length % COLORS.length] });
   }
-  async function handleSave() {
+  async function guardarCuenta(c) {
+    const name = limpio(f.name), username = limpio(f.username), clave = limpio(f.clave);
+    if (!name || !username || !clave) return setErr("Completá nombre, usuario y contraseña.");
+    if (clients.some(x => x.id !== (c && c.id) && igualUsuario(x.username, username))) return setErr("Ese usuario ya lo tiene otra cuenta. Elegí otro.");
+    const base = c || { id: Date.now().toString(), password: "", guestPassword: "", accounts: { instagram: "", linkedin: "" } };
+    const n = { ...base, name, username, color: f.color };
+    if (!c || clave !== limpio(claveVisible(c))) { n.password = clave; if (n.id !== ADMIN_ID) n.guestPassword = clave; }
     setSaving(true);
-    for (const c of localClients) {
-      await upsertClient(c);
-    }
-    onSave(localClients);
+    const ok = await upsertClient(n);
     setSaving(false);
+    if (!ok) return setErr("No se pudo guardar. Probá de nuevo.");
+    onChange(c ? clients.map(x => x.id === n.id ? n : x) : [...clients, n]);
+    setAbierto(null); setErr("");
   }
-  const fields = [{
-    f: "name",
-    l: "Nombre"
-  }, {
-    f: "username",
-    l: "Usuario"
-  }, {
-    f: "password",
-    l: "Contraseña editor"
-  }, {
-    f: "guestPassword",
-    l: "Contraseña invitado"
-  }];
-  return /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
-    onClick: onClose
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "modal-box",
-    style: {
-      width: "min(580px,98vw)",
-      maxHeight: "88vh"
-    },
-    onClick: e => e.stopPropagation()
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      padding: "18px 22px",
-      borderBottom: "1.5px solid #f0f0f0",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between"
-    }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: "'Playfair Display',serif",
-      fontSize: 18,
-      fontWeight: 700
-    }
-  }, "Gestión de clientes"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 10,
-      color: "#aaa",
-      marginTop: 1
-    }
-  }, "Administrá usuarios y accesos")), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setShowNew(s => !s),
-    style: {
-      padding: "6px 13px",
-      borderRadius: 9,
-      border: "none",
-      background: "#1a1a1a",
-      color: "#fff",
-      fontWeight: 700,
-      fontSize: 11,
-      cursor: "pointer"
-    }
-  }, "+ Nuevo")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      overflow: "auto",
-      flex: 1,
-      padding: "12px 22px"
-    }
-  }, showNew && /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: "#f8f8f8",
-      borderRadius: 12,
-      padding: 14,
-      marginBottom: 14,
-      border: "2px dashed #ddd"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 12,
-      fontWeight: 700,
-      marginBottom: 11
-    }
-  }, "Nuevo cliente"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: "1fr 1fr",
-      gap: 8,
-      marginBottom: 9
-    }
-  }, fields.map(({
-    f,
-    l
-  }) => /*#__PURE__*/React.createElement("div", {
-    key: f
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 9,
-      fontWeight: 600,
-      color: "#666",
-      marginBottom: 3
-    }
-  }, l), /*#__PURE__*/React.createElement("input", {
-    value: newC[f],
-    onChange: e => setNewC(n => ({
-      ...n,
-      [f]: e.target.value
-    })),
-    style: {
-      width: "100%",
-      padding: "7px 9px",
-      borderRadius: 7,
-      border: "1.5px solid #e0e0e0",
-      fontSize: 11,
-      outline: "none"
-    }
-  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 9,
-      fontWeight: 600,
-      color: "#666",
-      marginBottom: 3
-    }
-  }, "Color"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 4,
-      flexWrap: "wrap"
-    }
-  }, COLORS.map(c => /*#__PURE__*/React.createElement("div", {
-    key: c,
-    onClick: () => setNewC(n => ({
-      ...n,
-      color: c
-    })),
-    style: {
-      width: 20,
-      height: 20,
-      borderRadius: "50%",
-      background: c,
-      cursor: "pointer",
-      border: newC.color === c ? "3px solid #1a1a1a" : "2px solid transparent"
-    }
-  }))))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 7
-    }
-  }, /*#__PURE__*/React.createElement("button", {
-    onClick: () => setShowNew(false),
-    style: {
-      flex: 1,
-      padding: "7px",
-      borderRadius: 7,
-      border: "1.5px solid #e0e0e0",
-      background: "#fafafa",
-      cursor: "pointer",
-      fontSize: 11
-    }
-  }, "Cancelar"), /*#__PURE__*/React.createElement("button", {
-    onClick: addClient,
-    disabled: !newC.name || !newC.username || !newC.password,
-    style: {
-      flex: 2,
-      padding: "7px",
-      borderRadius: 7,
-      border: "none",
-      background: newC.name && newC.username && newC.password ? "#1a1a1a" : "#ccc",
-      color: "#fff",
-      cursor: "pointer",
-      fontWeight: 700,
-      fontSize: 11
-    }
-  }, "Crear cliente"))), localClients.map(c => /*#__PURE__*/React.createElement("div", {
-    key: c.id,
-    style: {
-      background: "#fafafa",
-      borderRadius: 11,
-      padding: 13,
-      marginBottom: 8,
-      border: "1.5px solid #ebebeb"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 8
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: 32,
-      height: 32,
-      borderRadius: "50%",
-      background: c.color,
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      color: "#fff",
-      fontWeight: 700,
-      fontSize: 12,
-      flexShrink: 0
-    }
-  }, c.name.charAt(0).toUpperCase()), /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: 1
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontWeight: 700,
-      fontSize: 12
-    }
-  }, c.name), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 9,
-      color: "#aaa"
-    }
-  }, "@", c.username, " · ", c.guestPassword ? "🔒 invitado protegido" : "invitado libre")), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setEditing(editing === c.id ? null : c.id),
-    style: {
-      padding: "3px 10px",
-      borderRadius: 6,
-      border: "1px solid #ddd",
-      background: "#fff",
-      cursor: "pointer",
-      fontSize: 10
-    }
-  }, editing === c.id ? "Cerrar" : "✏ Editar"), c.id !== "admin" && /*#__PURE__*/React.createElement("button", {
-    onClick: () => delClient(c.id),
-    style: {
-      padding: "3px 8px",
-      borderRadius: 6,
-      border: "1px solid #ffcdd2",
-      background: "#fff3f3",
-      cursor: "pointer",
-      fontSize: 10,
-      color: "#e53935"
-    }
-  }, "🗑")), editing === c.id && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: "1fr 1fr",
-      gap: 7,
-      paddingTop: 9,
-      borderTop: "1px solid #e8e8e8",
-      marginTop: 9
-    }
-  }, fields.map(({
-    f,
-    l
-  }) => /*#__PURE__*/React.createElement("div", {
-    key: f
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 9,
-      fontWeight: 600,
-      color: "#888",
-      marginBottom: 2
-    }
-  }, l), /*#__PURE__*/React.createElement("input", {
-    value: c[f] || "",
-    onChange: e => upd(c.id, f, e.target.value),
-    style: {
-      width: "100%",
-      padding: "6px 9px",
-      borderRadius: 6,
-      border: "1.5px solid #e0e0e0",
-      fontSize: 11,
-      outline: "none"
-    }
-  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 9,
-      fontWeight: 600,
-      color: "#888",
-      marginBottom: 2
-    }
-  }, "Color"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 4,
-      flexWrap: "wrap"
-    }
-  }, COLORS.map(col => /*#__PURE__*/React.createElement("div", {
-    key: col,
-    onClick: () => upd(c.id, "color", col),
-    style: {
-      width: 17,
-      height: 17,
-      borderRadius: "50%",
-      background: col,
-      cursor: "pointer",
-      border: c.color === col ? "3px solid #1a1a1a" : "2px solid transparent"
-    }
-  })))))))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      padding: "12px 22px",
-      borderTop: "1.5px solid #f0f0f0",
-      display: "flex",
-      gap: 8
-    }
-  }, /*#__PURE__*/React.createElement("button", {
-    onClick: onClose,
-    style: {
-      flex: 1,
-      padding: "9px",
-      borderRadius: 9,
-      border: "1.5px solid #e0e0e0",
-      background: "#fafafa",
-      cursor: "pointer",
-      fontWeight: 600,
-      fontSize: 12
-    }
-  }, "Cancelar"), /*#__PURE__*/React.createElement("button", {
-    onClick: handleSave,
-    disabled: saving,
-    style: {
-      flex: 2,
-      padding: "9px",
-      borderRadius: 9,
-      border: "none",
-      background: saving ? "#ccc" : "#1a1a1a",
-      color: "#fff",
-      cursor: saving ? "default" : "pointer",
-      fontWeight: 700,
-      fontSize: 12
-    }
-  }, saving ? "Guardando..." : "Guardar cambios"))));
+  async function borrar(c) {
+    if (!window.confirm(`¿Eliminar a ${c.name} y todos sus datos? No se puede deshacer.`)) return;
+    if (!await deleteClient(c.id)) return setErr("No se pudo eliminar. Probá de nuevo.");
+    onChange(clients.filter(x => x.id !== c.id));
+    setAbierto(null);
+  }
+  async function copiar(c) {
+    const t = `¡Hola! 👋 Te pasamos tu acceso al Planning de Indie, el lugar donde vas a ver todo el contenido que preparamos para ${limpio(c.name)}, ordenado y siempre actualizado.
+
+*Qué podés hacer*
+📅 Ver el calendario del mes: qué se publica y qué día
+📝 Leer los guiones antes de grabar
+🖼️ Ver cómo va a quedar el feed
+💬 Dejar comentarios en cada publicación o guion. Nos llega el aviso y lo vemos.
+
+*Tu acceso*
+${APP_URL}
+Usuario: ${limpio(c.username)}
+Contraseña: ${limpio(claveVisible(c))}
+
+Si marcás "Guardar usuario y contraseña", la próxima vez entrás directo. Cualquier duda, escribinos por acá.`;
+    try { await navigator.clipboard.writeText(t); setCopiado(c.id); setTimeout(() => setCopiado(null), 2200); }
+    catch (e) { window.prompt("Copiá el acceso:", t); }
+  }
+  async function bajar(c) {
+    const lista = c ? [c] : clients.filter(x => x.id !== ADMIN_ID);
+    const nombre = c ? "acceso-" + (limpio(c.username) || "cliente").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png" : "usuarios-planning-indie.png";
+    try { await entregarImagen(await imagenAccesos(lista, !!c), nombre); }
+    catch (e) { console.error(e); window.alert("No se pudo armar la imagen. Probá de nuevo."); }
+  }
+  const formulario = c => h("form", { className: "us-form", onSubmit: e => { e.preventDefault(); guardarCuenta(c); } },
+    [["name", "Nombre"], ["username", "Usuario"], ["clave", "Contraseña"]].map(([k, l]) =>
+      h("label", { key: k }, l, h("input", { value: f[k], onChange: e => set(k, e.target.value), autoComplete: "off", autoCapitalize: "none" }))),
+    h("div", null, h("span", null, "Color"), h("div", { className: "us-col" }, COLORS.map(x =>
+      h("button", { type: "button", key: x, "aria-label": "Color " + x, "aria-pressed": f.color === x, style: { background: x }, onClick: () => set("color", x) })))),
+    err && h("p", { className: "ing-err", role: "alert" }, err),
+    h("div", { className: "us-acc" },
+      c && c.id !== ADMIN_ID && h("button", { type: "button", className: "us-del", onClick: () => borrar(c) }, "Eliminar"),
+      h("button", { className: "us-ok", disabled: saving }, saving ? "Guardando…" : c ? "Guardar" : "Crear cliente")));
+  const orden = [...clients.filter(c => c.id === ADMIN_ID), ...clients.filter(c => c.id !== ADMIN_ID)];
+  return h("div", { className: "modal-overlay", onClick: onClose },
+    h("div", { className: "modal-box us", role: "dialog", "aria-label": "Usuarios", onClick: e => e.stopPropagation() },
+      h("div", { className: "us-top" },
+        h("div", null, h("h2", null, "Usuarios"), h("p", null, "Cada cliente entra con su usuario y ve solo su planning.")),
+        h("button", { className: "us-ok", onClick: () => abrir(null) }, "+ Cliente")),
+      h("div", { className: "us-lista" },
+        abierto === "nuevo" && h("div", { className: "us-item" }, h("b", null, "Nuevo cliente"), formulario(null)),
+        orden.map(c => h("div", { className: "us-item", key: c.id },
+          h("div", { className: "us-fila" },
+            h("i", { style: { background: c.color } }, (c.name || "?").charAt(0).toUpperCase()),
+            h("div", null, h("b", null, c.name), h("small", null, limpio(c.username) || "sin usuario", c.id === ADMIN_ID ? " · administradora" : "")),
+            c.id !== ADMIN_ID && h("button", { onClick: () => copiar(c) }, copiado === c.id ? "✓ Copiado" : "Copiar texto"),
+            c.id !== ADMIN_ID && h("button", { onClick: () => bajar(c), "aria-label": "Imagen con el acceso de " + c.name }, "Imagen"),
+            h("button", { onClick: () => abrir(c), "aria-expanded": abierto === c.id }, abierto === c.id ? "Cerrar" : "Editar")),
+          abierto === c.id && formulario(c)))),
+      h("div", { className: "us-pie" }, h("button", { onClick: () => bajar(null) }, "Imagen con todos los accesos"), h("button", { onClick: onClose }, "Listo"))));
 }
 
 // ── SCRIPT MODAL ──────────────────────────────────────────────────────────────
@@ -1432,6 +938,7 @@ function ScriptModal({
   onSave,
   onClose,
   isGuest,
+  autor,
   onSaveNote,
   linkedPost
 }) {
@@ -1439,7 +946,6 @@ function ScriptModal({
   const [form, setForm] = useState(script);
   const [notes, setNotes] = useState(script.notes || []);
   const [newNote, setNewNote] = useState("");
-  const [guestName] = useState(() => localStorage.getItem("rrss_guest_name") || "Invitado");
   const inp = {
     width: "100%",
     padding: "8px 11px",
@@ -1482,7 +988,7 @@ function ScriptModal({
     const n = {
       id: Date.now(),
       text: newNote.trim(),
-      author: guestName,
+      author: autor,
       date: new Date().toLocaleDateString("es-AR", {
         day: "2-digit",
         month: "2-digit",
@@ -2071,7 +1577,7 @@ function ScriptModal({
       fontWeight: 700,
       color: "#666"
     }
-  }, n.author.charAt(0).toUpperCase()), /*#__PURE__*/React.createElement("span", {
+  }, (n.author || "?").charAt(0).toUpperCase()), /*#__PURE__*/React.createElement("span", {
     style: {
       fontSize: 11,
       fontWeight: 700,
@@ -3430,6 +2936,7 @@ function DetailModal({
   onDelete,
   onClose,
   isGuest = false,
+  autor,
   onSaveNote,
   linkedScript,
   onOpenScript
@@ -3439,13 +2946,12 @@ function DetailModal({
     isC = post.ctype === "carousel";
   const [notes, setNotes] = useState(post.notes || []);
   const [newNote, setNewNote] = useState("");
-  const [guestName] = useState(() => localStorage.getItem("rrss_guest_name") || "Invitado");
   function addNote() {
     if (!newNote.trim()) return;
     const n = {
       id: Date.now(),
       text: newNote.trim(),
-      author: guestName,
+      author: autor,
       date: new Date().toLocaleDateString("es-AR", {
         day: "2-digit",
         month: "2-digit",
@@ -3514,7 +3020,7 @@ function DetailModal({
       fontWeight: 700,
       flexShrink: 0
     }
-  }, "👤 Invitado")), /*#__PURE__*/React.createElement("div", {
+  }, "Podés comentar")), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: "16px"
     }
@@ -3717,7 +3223,7 @@ function DetailModal({
       fontWeight: 700,
       color: "#666"
     }
-  }, n.author.charAt(0).toUpperCase()), /*#__PURE__*/React.createElement("span", {
+  }, (n.author || "?").charAt(0).toUpperCase()), /*#__PURE__*/React.createElement("span", {
     style: {
       fontSize: 10,
       fontWeight: 700,
@@ -3969,7 +3475,9 @@ function AccSettings({
 
 // ── APP ───────────────────────────────────────────────────────────────────────
 function App() {
-  const [clients, setClients] = useState(null);
+  const [clients, setClients] = useState([]);
+  const [listo, setListo] = useState(false);
+  const [cargando, setCargando] = useState(false);
   const [posts, setPosts] = useState([]);
   const [scripts, setScripts] = useState([]);
   const [session, setSession] = useState(null);
@@ -3989,18 +3497,52 @@ function App() {
   const [month, setMonth] = useState(today.getMonth());
 
   // Cargar clientes al iniciar
+  const entrar = async cuenta => {
+    if (cuenta.id === ADMIN_ID) {
+      const todos = await loadClients();
+      const ultima = leer(ULT_SOLAPA);
+      setClients(todos);
+      setSession({ id: todos.some(c => c.id === ultima) ? ultima : ADMIN_ID, role: "admin" });
+    } else {
+      setClients([cuenta]);
+      setSession({ id: cuenta.id, role: "cliente" });
+    }
+  };
   useEffect(() => {
-    loadClients().then(c => setClients(c));
+    entrarRecordado().then(c => c && entrar(c)).catch(e => console.error(e)).then(() => setListo(true));
   }, []);
+  const elegirSolapa = id => {
+    if (id === session.id) return;
+    setPosts([]);
+    setScripts([]);
+    guardar(ULT_SOLAPA, id);
+    setSession(s => ({ ...s, id }));
+  };
+  const salir = () => {
+    guardar(RECORDAR, null);
+    setSession(null);
+    setClients([]);
+    setPosts([]);
+    setScripts([]);
+    setShowAdmin(false);
+    setView("calendario");
+  };
 
   // Cargar posts y scripts cuando hay sesión
   useEffect(() => {
     if (!session) return;
-    loadPosts(session.id).then(p => setPosts(p));
-    loadScripts(session.id).then(s => setScripts(s));
-  }, [session]);
-  const isGuest = session?.role === "guest";
-  const client = clients?.find(c => c.id === session?.id);
+    let vigente = true;
+    setCargando(true);
+    Promise.all([loadPosts(session.id), loadScripts(session.id)]).then(([p, s]) => {
+      if (!vigente) return;
+      setPosts(p);
+      setScripts(s);
+      setCargando(false);
+    });
+    return () => { vigente = false; };
+  }, [session?.id]);
+  const isGuest = session?.role === "cliente";
+  const client = clients.find(c => c.id === session?.id);
   const acc = client?.accounts || {
     instagram: "",
     linkedin: ""
@@ -4008,11 +3550,11 @@ function App() {
   // Avisa por WhatsApp (Ana y Marco) cuando el que actúa NO es el admin
   const avisarAna = accion => {
     console.log("[Bot WhatsApp] acción detectada:", accion, "| sesión:", session?.id, session?.role);
-    if (!session || session.id === "admin") { console.log("[Bot WhatsApp] sin aviso: acción del admin"); return; }
-    const quien = isGuest ? `${client?.name || session.id} (invitado)` : `@${client?.username || session.id}`;
+    if (!session || session.role === "admin") { console.log("[Bot WhatsApp] sin aviso: acción del admin"); return; }
+    const quien = client?.name || session.id;
     window.notifyAna(`🔔 Gestión Indie Agency\n${quien} ${accion}\n🕐 ${new Date().toLocaleString("es-AR")}`);
   };
-  if (!clients) return /*#__PURE__*/React.createElement("div", {
+  if (!listo) return /*#__PURE__*/React.createElement("div", {
     style: {
       minHeight: "100vh",
       background: "linear-gradient(135deg,#1a1a1a,#2d2d2d)",
@@ -4049,16 +3591,9 @@ function App() {
     }
   }), /*#__PURE__*/React.createElement("style", null, `@keyframes spin{to{transform:rotate(360deg)}}`));
   if (!session) return /*#__PURE__*/React.createElement(LoginScreen, {
-    clients: clients,
-    onLogin: (id, role) => setSession({
-      id,
-      role
-    })
+    onLogin: entrar
   });
-  if (!client) {
-    setSession(null);
-    return null;
-  }
+  if (!client) return null;
   const dim = daysIn(year, month),
     fd = firstOf(year, month);
   const pfDay = day => {
@@ -4224,6 +3759,13 @@ function App() {
       background: client.id === "wauhaus" ? "#edf7f3" : client.id === "cosmos" ? "#eef3fa" : "#f7f6f2"
     }
   }, /*#__PURE__*/React.createElement("div", {
+    className: "cab"
+  }, !isGuest && h(Solapas, {
+    clients: clients,
+    activo: client.id,
+    onElegir: elegirSolapa,
+    onUsuarios: () => setShowAdmin(true)
+  }), /*#__PURE__*/React.createElement("div", {
     style: {
       background: client.id === "wauhaus" ? "#1a2e2a" : client.id === "cosmos" ? "#0f2d5c" : "#1a1a1a",
       color: "#fff",
@@ -4233,9 +3775,6 @@ function App() {
       justifyContent: "space-between",
       gap: 8,
       flexWrap: "wrap",
-      position: "sticky",
-      top: 0,
-      zIndex: 50,
       boxShadow: client.id === "wauhaus" ? "0 2px 12px rgba(0,184,148,.2)" : client.id === "cosmos" ? "0 2px 12px rgba(26,92,168,.3)" : "0 2px 12px rgba(0,0,0,.3)",
       borderBottom: client.id === "wauhaus" ? "2px solid #00b894" : client.id === "cosmos" ? "2px solid #1a5ca8" : "2px solid transparent"
     }
@@ -4266,7 +3805,6 @@ function App() {
     onError: e => {
       e.target.style.display = "none";
       e.target.parentNode.style.background = "#00b894";
-      e.target.parentNode.innerHTML = "<span style='display:flex;align-items:center;justify-content:center;height:100%;font-size:16px'>🐾</span>";
     }
   })) : client.id === "cosmos" ? /*#__PURE__*/React.createElement("div", {
     style: {
@@ -4289,7 +3827,6 @@ function App() {
     onError: e => {
       e.target.style.display = "none";
       e.target.parentNode.style.background = "#1a5ca8";
-      e.target.parentNode.innerHTML = "<span style='display:flex;align-items:center;justify-content:center;height:100%;font-size:16px'>🔬</span>";
     }
   })) : /*#__PURE__*/React.createElement("div", {
     style: {
@@ -4320,16 +3857,7 @@ function App() {
       marginTop: 1,
       fontWeight: client.id === "wauhaus" || client.id === "cosmos" ? 600 : 400
     }
-  }, "Administración y Gestión de Contenidos")), isGuest && /*#__PURE__*/React.createElement("span", {
-    style: {
-      background: "#f0a500",
-      color: "#fff",
-      borderRadius: 5,
-      padding: "2px 7px",
-      fontSize: 9,
-      fontWeight: 700
-    }
-  }, "👤 Invitado")), /*#__PURE__*/React.createElement("div", {
+  }, "Administración y Gestión de Contenidos"))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       gap: 5,
@@ -4416,18 +3944,7 @@ function App() {
       fontSize: 9,
       cursor: "pointer"
     }
-  }, "🔗 Cuentas"), !isGuest && client.id === "admin" && /*#__PURE__*/React.createElement("button", {
-    onClick: () => setShowAdmin(true),
-    style: {
-      padding: "3px 7px",
-      borderRadius: 5,
-      border: "1px solid #444",
-      background: "transparent",
-      color: "#bbb",
-      fontSize: 9,
-      cursor: "pointer"
-    }
-  }, "👥 Clientes"), /*#__PURE__*/React.createElement("div", {
+  }, "🔗 Cuentas"), /*#__PURE__*/React.createElement("div", {
     style: {
       background: "#2a2a2a",
       borderRadius: 5,
@@ -4445,28 +3962,24 @@ function App() {
       color: "#4caf50",
       fontWeight: 700
     }
-  }, mPosts.filter(p => p.status === "Publicado").length), " pub."), saving && /*#__PURE__*/React.createElement("div", {
+  }, mPosts.filter(p => p.status === "Publicado").length), " pub."), cargando && h("div", { style: { fontSize: 12, color: "#ccc" } }, "Cargando…"), saving && /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 9,
       color: "#f0a500"
     }
   }, "☁️ Guard..."), /*#__PURE__*/React.createElement("button", {
-    onClick: () => {
-      setSession(null);
-      setPosts([]);
-      setScripts([]);
-    },
+    onClick: salir,
     style: {
-      padding: "3px 7px",
-      borderRadius: 5,
-      border: "1px solid #333",
+      padding: "5px 12px",
+      borderRadius: 8,
+      border: "1px solid #666",
       background: "transparent",
-      color: "#666",
-      fontSize: 10,
+      color: "#eee",
+      fontSize: 12,
+      fontWeight: 600,
       cursor: "pointer"
-    },
-    title: "Cerrar sesión"
-  }, "↩️"))), view === "feed" && /*#__PURE__*/React.createElement(FeedView, {
+    }
+  }, "Salir")))), view === "feed" && /*#__PURE__*/React.createElement(FeedView, {
     posts: posts,
     acc: acc,
     onSelect: setDetail
@@ -4965,6 +4478,7 @@ function App() {
     onDelete: del,
     onClose: () => setDetail(null),
     isGuest: isGuest,
+    autor: isGuest ? client.name : "Indie",
     onSaveNote: saveNote,
     linkedScript: detail.linkedScriptId ? scripts.find(s => s.id === detail.linkedScriptId) : null,
     onOpenScript: s => {
@@ -4977,6 +4491,7 @@ function App() {
     onSave: saveScript,
     onClose: () => setScriptDetail(null),
     isGuest: isGuest,
+    autor: isGuest ? client.name : "Indie",
     onSaveNote: saveScriptNote,
     linkedPost: scriptDetail.id ? posts.find(p => p.linkedScriptId === scriptDetail.id) : null
   }), showAcc && !isGuest && /*#__PURE__*/React.createElement(AccSettings, {
@@ -4985,9 +4500,9 @@ function App() {
     onClose: () => setShowAcc(false)
   }), showAdmin && !isGuest && /*#__PURE__*/React.createElement(AdminPanel, {
     clients: clients,
-    onSave: updated => {
-      setClients(updated);
-      setShowAdmin(false);
+    onChange: lista => {
+      setClients(lista);
+      if (!lista.some(c => c.id === session.id)) elegirSolapa(ADMIN_ID);
     },
     onClose: () => setShowAdmin(false)
   }));
